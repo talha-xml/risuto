@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { exportAnimeHTML } = require('../controllers/exportController');
 const authMiddleware = require('../middleware/authMiddleware');
 const {
   addAnime,
@@ -17,4 +18,5 @@ router.get('/recent', authMiddleware, getRecentlyAdded);
 router.get('/:id', authMiddleware, getAnimeById);
 router.put('/:id', authMiddleware, updateAnime);
 router.delete('/:id', authMiddleware, deleteAnime);
+router.get('/export/html', authMiddleware, exportAnimeHTML);
 module.exports = router;
