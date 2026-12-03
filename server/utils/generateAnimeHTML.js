@@ -61,34 +61,56 @@ const generateAnimeHTML = (animeList) => {
       font-size: 14px;
     }
 
+    /* STATISTICS */
+
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
       margin-bottom: 28px;
     }
 
     .stat-card {
       background: #1d182b;
       border: 1px solid #332945;
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 11px;
+      padding: 15px 16px;
+      min-width: 0;
     }
 
     .stat-card span {
       display: block;
       color: #aaa2bb;
-      font-size: 13px;
-      margin-bottom: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      white-space: nowrap;
     }
 
     .stat-card strong {
-      font-size: 25px;
+      font-size: 23px;
+      font-weight: 700;
     }
+
+    .stat-card.favorite-stat {
+      border-color: rgba(250, 204, 21, 0.25);
+    }
+
+    .stat-card.mature-stat {
+      border-color: rgba(248, 113, 113, 0.25);
+    }
+
+    /* FILTERS */
 
     .filters {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .extra-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -102,6 +124,7 @@ const generateAnimeHTML = (animeList) => {
       color: #f3f0fa;
       outline: none;
       font-size: 14px;
+      min-width: 0;
     }
 
     input:focus, select:focus {
@@ -114,6 +137,8 @@ const generateAnimeHTML = (animeList) => {
       margin-bottom: 14px;
     }
 
+    /* ANIME LIST */
+
     .anime-list {
       display: grid;
       gap: 12px;
@@ -124,6 +149,39 @@ const generateAnimeHTML = (animeList) => {
       border: 1px solid #332945;
       border-radius: 12px;
       padding: 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    /* Favorite only: light yellow */
+    .anime-card.is-favorite {
+      background: linear-gradient(
+        110deg,
+        rgba(250, 204, 21, 0.13),
+        rgba(29, 24, 43, 0.96)
+      );
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    /* Mature only: light red */
+    .anime-card.is-mature {
+      background: linear-gradient(
+        110deg,
+        rgba(248, 113, 113, 0.14),
+        rgba(29, 24, 43, 0.96)
+      );
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    /* Both favorite and mature: split yellow/red */
+    .anime-card.is-favorite.is-mature {
+      background: linear-gradient(
+        110deg,
+        rgba(250, 204, 21, 0.15) 0%,
+        rgba(250, 204, 21, 0.15) 49.5%,
+        rgba(248, 113, 113, 0.15) 50.5%,
+        rgba(248, 113, 113, 0.15) 100%
+      );
+      border-color: rgba(196, 145, 105, 0.45);
     }
 
     .anime-top {
@@ -179,6 +237,14 @@ const generateAnimeHTML = (animeList) => {
       margin-top: 10px;
     }
 
+    .favorite-flag {
+      color: #facc15;
+    }
+
+    .mature-flag {
+      color: #f87171;
+    }
+
     .empty {
       text-align: center;
       color: #aaa2bb;
@@ -193,11 +259,14 @@ const generateAnimeHTML = (animeList) => {
       font-size: 12px;
       text-align: center;
       margin-top: 35px;
+      line-height: 1.6;
     }
 
-    @media (max-width: 750px) {
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
       .stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .filters {
@@ -205,7 +274,7 @@ const generateAnimeHTML = (animeList) => {
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 550px) {
       body {
         padding: 22px 12px;
       }
@@ -214,7 +283,25 @@ const generateAnimeHTML = (animeList) => {
         font-size: 24px;
       }
 
-      .filters {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .stat-card {
+        padding: 13px;
+      }
+
+      .stat-card span {
+        font-size: 11px;
+      }
+
+      .stat-card strong {
+        font-size: 21px;
+      }
+
+      .filters,
+      .extra-filters {
         grid-template-columns: 1fr;
       }
 
@@ -233,25 +320,55 @@ const generateAnimeHTML = (animeList) => {
       <p class="subtitle" id="export-date"></p>
     </header>
 
+    <!-- STATISTICS -->
     <section class="stats">
       <div class="stat-card">
         <span>Total Anime</span>
         <strong id="total-count">0</strong>
       </div>
+
       <div class="stat-card">
-        <span>Completed</span>
-        <strong id="completed-count">0</strong>
+        <span>Plan to Watch</span>
+        <strong id="plan-count">0</strong>
       </div>
+
       <div class="stat-card">
         <span>Watching</span>
         <strong id="watching-count">0</strong>
       </div>
+
       <div class="stat-card">
-        <span>Favorites</span>
+        <span>Incomplete</span>
+        <strong id="incomplete-count">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Completed</span>
+        <strong id="completed-count">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>On Hold</span>
+        <strong id="hold-count">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Dropped</span>
+        <strong id="dropped-count">0</strong>
+      </div>
+
+      <div class="stat-card favorite-stat">
+        <span>★ Favorites</span>
         <strong id="favorite-count">0</strong>
+      </div>
+
+      <div class="stat-card mature-stat">
+        <span>Mature</span>
+        <strong id="mature-count">0</strong>
       </div>
     </section>
 
+    <!-- MAIN FILTERS -->
     <section class="filters">
       <input
         type="search"
@@ -274,6 +391,21 @@ const generateAnimeHTML = (animeList) => {
         <option value="title-asc">Title: A to Z</option>
         <option value="title-desc">Title: Z to A</option>
         <option value="priority">Priority: High to Low</option>
+      </select>
+    </section>
+
+    <!-- FAVORITE AND MATURE FILTERS -->
+    <section class="extra-filters">
+      <select id="favorite-filter" aria-label="Filter by favorites">
+        <option value="">All anime</option>
+        <option value="yes">Favorites only</option>
+        <option value="no">Non-favorites only</option>
+      </select>
+
+      <select id="mature-filter" aria-label="Filter by mature content">
+        <option value="">All content</option>
+        <option value="yes">Mature only</option>
+        <option value="no">Hide mature content</option>
       </select>
     </section>
 
@@ -314,6 +446,8 @@ const generateAnimeHTML = (animeList) => {
         status: document.getElementById('status-filter'),
         genre: document.getElementById('genre-filter'),
         sort: document.getElementById('sort-filter'),
+        favorite: document.getElementById('favorite-filter'),
+        mature: document.getElementById('mature-filter'),
         list: document.getElementById('anime-list'),
         results: document.getElementById('results-info')
       };
@@ -325,6 +459,7 @@ const generateAnimeHTML = (animeList) => {
         select.appendChild(option);
       };
 
+      // Populate status and genre filters.
       const allGenres = [...new Set(
         animeList.flatMap(anime => anime.genres || [])
       )].sort((a, b) => a.localeCompare(b));
@@ -337,35 +472,62 @@ const generateAnimeHTML = (animeList) => {
         createOption(elements.genre, genre, genre);
       });
 
+      // Calculate library statistics.
       const countStatus = status =>
         animeList.filter(anime => anime.status === status).length;
 
-      document.getElementById('total-count').textContent =
-        animeList.length;
+      const setCount = (id, value) => {
+        document.getElementById(id).textContent = value;
+      };
 
-      document.getElementById('completed-count').textContent =
-        countStatus('Completed');
+      setCount('total-count', animeList.length);
+      setCount('plan-count', countStatus('Plan to Watch'));
+      setCount('watching-count', countStatus('Watching'));
+      setCount('incomplete-count', countStatus('Incomplete'));
+      setCount('completed-count', countStatus('Completed'));
+      setCount('hold-count', countStatus('On Hold'));
+      setCount('dropped-count', countStatus('Dropped'));
 
-      document.getElementById('watching-count').textContent =
-        countStatus('Watching');
+      setCount(
+        'favorite-count',
+        animeList.filter(anime => anime.favorite).length
+      );
 
-      document.getElementById('favorite-count').textContent =
-        animeList.filter(anime => anime.favorite).length;
+      setCount(
+        'mature-count',
+        animeList.filter(anime => anime.mature).length
+      );
 
       document.getElementById('export-date').textContent =
         'Exported on ' + new Date().toLocaleString();
 
+      // Safely create text elements.
       const addText = (parent, tag, className, value) => {
         const element = document.createElement(tag);
-        if (className) element.className = className;
+
+        if (className) {
+          element.className = className;
+        }
+
         element.textContent = value;
         parent.appendChild(element);
+
         return element;
       };
 
+      // Render an individual anime.
       const renderAnime = (anime) => {
         const card = document.createElement('article');
+
         card.className = 'anime-card';
+
+        if (anime.favorite) {
+          card.classList.add('is-favorite');
+        }
+
+        if (anime.mature) {
+          card.classList.add('is-mature');
+        }
 
         const top = document.createElement('div');
         top.className = 'anime-top';
@@ -392,12 +554,23 @@ const generateAnimeHTML = (animeList) => {
           addText(card, 'p', 'notes', anime.notes);
         }
 
-        const flags = [];
-        if (anime.favorite) flags.push('★ Favorite');
-        if (anime.mature) flags.push('Mature content');
+        if (anime.favorite || anime.mature) {
+          const flags = document.createElement('div');
+          flags.className = 'flags';
 
-        if (flags.length) {
-          addText(card, 'div', 'flags', flags.join(' · '));
+          if (anime.favorite) {
+            addText(flags, 'span', 'favorite-flag', '★ Favorite');
+          }
+
+          if (anime.favorite && anime.mature) {
+            addText(flags, 'span', '', ' · ');
+          }
+
+          if (anime.mature) {
+            addText(flags, 'span', 'mature-flag', 'Mature content');
+          }
+
+          card.appendChild(flags);
         }
 
         const date = anime.createdAt
@@ -411,11 +584,14 @@ const generateAnimeHTML = (animeList) => {
         return card;
       };
 
+      // Apply filters and render the library.
       const render = () => {
         const query = elements.search.value.trim().toLowerCase();
         const status = elements.status.value;
         const genre = elements.genre.value;
         const sort = elements.sort.value;
+        const favorite = elements.favorite.value;
+        const mature = elements.mature.value;
 
         let filtered = animeList.filter(anime => {
           const matchesTitle =
@@ -427,9 +603,26 @@ const generateAnimeHTML = (animeList) => {
           const matchesGenre =
             !genre || (anime.genres || []).includes(genre);
 
-          return matchesTitle && matchesStatus && matchesGenre;
+          const matchesFavorite =
+            favorite === '' ||
+            (favorite === 'yes' && anime.favorite) ||
+            (favorite === 'no' && !anime.favorite);
+
+          const matchesMature =
+            mature === '' ||
+            (mature === 'yes' && anime.mature) ||
+            (mature === 'no' && !anime.mature);
+
+          return (
+            matchesTitle &&
+            matchesStatus &&
+            matchesGenre &&
+            matchesFavorite &&
+            matchesMature
+          );
         });
 
+        // Sorting.
         filtered.sort((a, b) => {
           if (sort === 'oldest') {
             return new Date(a.createdAt || 0) -
@@ -466,6 +659,7 @@ const generateAnimeHTML = (animeList) => {
             'empty',
             'No anime found. Try changing your search or filters.'
           );
+
           return;
         }
 
@@ -474,10 +668,13 @@ const generateAnimeHTML = (animeList) => {
         });
       };
 
+      // Filter event listeners.
       elements.search.addEventListener('input', render);
       elements.status.addEventListener('change', render);
       elements.genre.addEventListener('change', render);
       elements.sort.addEventListener('change', render);
+      elements.favorite.addEventListener('change', render);
+      elements.mature.addEventListener('change', render);
 
       render();
     })();
@@ -487,3 +684,4 @@ const generateAnimeHTML = (animeList) => {
 };
 
 module.exports = generateAnimeHTML;
+
