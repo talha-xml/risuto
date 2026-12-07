@@ -28,13 +28,13 @@
   transition: 0.3s;
 }
 
-.analytics > div:hover {
+.analytics > div:not(.collection-card):hover {
   transform: translateY(-6px);
   border-color: rgba(124, 58, 237, 0.5);
   box-shadow: 0 15px 40px rgba(124, 58, 237, 0.18), 0 0 25px rgba(124, 58, 237, 0.1);
 }
 
-.analytics > div:hover::before {
+.analytics > div:not(.collection-card):hover::before {
   opacity: 1;
 }
 
