@@ -565,23 +565,6 @@ function Settings() {
                 <div className="profile-status-pill">
                   <FaCheckCircle /> Verified Account
                 </div>
-
-                <div className="square-card-divider"></div>
-
-                <div className="profile-actions-bottom">
-                  <button
-                    type="button"
-                    className="btn-delete"
-                    onClick={() => {
-                      setShowDeleteModal(true);
-                      setDeleteMsg('');
-                      setDeletePassword('');
-                      setDeleteConfirmText('');
-                    }}
-                  >
-                    <FaTrashAlt /> Delete Account
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -809,42 +792,12 @@ function Settings() {
                   <>
                     <FaSpinner className="export-spinner" />
                     Preparing Export...
-                    {/* Avatar Crop & Angle Modal */}
-      {cropImageSrc && (
-        <AvatarCropModal
-          imageSrc={cropImageSrc}
-          onClose={() => setCropImageSrc(null)}
-          onSuccess={(newUrl, updatedUser) => {
-            if (updatedUser) {
-              setUser(updatedUser);
-            } else {
-              setUser((prev) => ({ ...prev, profilePicture: newUrl }));
-            }
-            setCropImageSrc(null);
-          }}
-        />
-      )}
-    </>
+                  </>
                 ) : (
                   <>
                     <FaDownload />
                     Export My Library
-                    {/* Avatar Crop & Angle Modal */}
-      {cropImageSrc && (
-        <AvatarCropModal
-          imageSrc={cropImageSrc}
-          onClose={() => setCropImageSrc(null)}
-          onSuccess={(newUrl, updatedUser) => {
-            if (updatedUser) {
-              setUser(updatedUser);
-            } else {
-              setUser((prev) => ({ ...prev, profilePicture: newUrl }));
-            }
-            setCropImageSrc(null);
-          }}
-        />
-      )}
-    </>
+                  </>
                 )}
               </button>
 
@@ -858,6 +811,37 @@ function Settings() {
                   <span>{exportMessage.text}</span>
                 </div>
               )}
+            </div>
+          </section>
+
+          {/* DANGER ZONE CARD */}
+          <section className="danger-zone-card">
+            <div className="danger-zone-info">
+              <div className="danger-zone-icon">
+                <FaExclamationTriangle />
+              </div>
+              <div className="danger-zone-text">
+                <h2>Danger Zone</h2>
+                <p>
+                  Permanently delete your Risuto account and all associated anime
+                  collection data. This action cannot be undone.
+                </p>
+              </div>
+            </div>
+
+            <div className="danger-zone-actions">
+              <button
+                type="button"
+                className="btn-delete danger-zone-btn"
+                onClick={() => {
+                  setShowDeleteModal(true);
+                  setDeleteMsg('');
+                  setDeletePassword('');
+                  setDeleteConfirmText('');
+                }}
+              >
+                <FaTrashAlt /> Delete Account
+              </button>
             </div>
           </section>
         </div>
