@@ -1,4 +1,5 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { useState } from 'react';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Sector } from 'recharts';
 import { FaLayerGroup } from 'react-icons/fa';
 
 import '../css/components/AnimeDonut.css';
@@ -12,7 +13,28 @@ const COLORS = [
   '#EF4444' // Dropped
 ];
 
+const renderActiveShape = (props) => {
+  const { cx, cy, innerRadius, outerRadius, startAngle, endAngle, fill } = props;
+
+  return (
+    <Sector
+      cx={cx}
+      cy={cy}
+      innerRadius={innerRadius - 2}
+      outerRadius={outerRadius + 8}
+      startAngle={startAngle}
+      endAngle={endAngle}
+      fill={fill}
+      style={{
+        filter: `drop-shadow(0 0 8px ${fill}80)`,
+        transition: 'all 0.25s ease'
+      }}
+    />
+  );
+};
+
 function AnimeDonut({ stats }) {
+  const [activeIndex, setActiveIndex] = useState(null);
   const data = [
     {
       name: 'Completed',
@@ -57,9 +79,18 @@ function AnimeDonut({ stats }) {
               paddingAngle={4}
               stroke="none"
               animationDuration={1200}
+              activeIndex={activeIndex}
+              activeShape={renderActiveShape}
+              onMouseEnter={(_, index) => setActiveIndex(index)}
+              onMouseLeave={() => setActiveIndex(null)}
             >
               {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index]} />
+                <Cell
+                  key={`cell-${index}`}
+                  fill={COLORS[index]}
+                  opacity={activeIndex === null || activeIndex === index ? 1 : 0.45}
+                  style={{ transition: 'opacity 0.25s ease', cursor: 'pointer' }}
+                />
               ))}
             </Pie>
 
