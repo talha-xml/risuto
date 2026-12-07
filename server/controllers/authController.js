@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const { sendEmail } = require('../config/email');
+const { uploadToCloudinary, deleteFromCloudinary } = require('../config/cloudinary');
 
 // Signup
 
@@ -963,6 +964,13 @@ exports.deleteAccount = async (req, res) => {
     // Delete all anime rows owned by this user
     await Anime.deleteMany({ user: req.user.id });
 
+    // Delete profile picture from Cloudinary if present
+    if (user.profilePicturePublicId) {
+      await deleteFromCloudinary(user.profilePicturePublicId).catch((err) =>
+        console.error('CLOUDINARY DELETE ERROR:', err)
+      );
+    }
+
     // Delete the user record
     await User.findByIdAndDelete(req.user.id);
 
@@ -973,6 +981,45 @@ exports.deleteAccount = async (req, res) => {
     console.error('DELETE ACCOUNT ERROR:', error);
     res.status(500).json({
       message: 'Failed to delete account. Please try again.'
+    });
+  }
+};
+
+// Upload / Update Profile Picture
+exports.uploadProfilePicture = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        message: 'No image file provided.'
+      });
+    }
+
+    const user = await User.findById(req.user.id).select('-password -verificationToken');
+    if (!user) {
+      return res.status(404).json({
+        message: 'User not found.'
+      });
+    }
+
+    const result = await uploadToCloudinary(
+      req.file.buffer,
+      'risuto/avatars',
+      `user_${user._id}`
+    );
+
+    user.profilePicture = result.secure_url;
+    user.profilePicturePublicId = result.public_id;
+    await user.save();
+
+    res.status(200).json({
+      message: 'Profile picture updated successfully.',
+      profilePicture: user.profilePicture,
+      user
+    });
+  } catch (error) {
+    console.error('UPLOAD PROFILE PICTURE ERROR:', error);
+    res.status(500).json({
+      message: 'Failed to upload profile picture. Please try again.'
     });
   }
 };

@@ -1,6 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  FaChevronDown,
   FaHome,
   FaPlus,
   FaBookOpen,
@@ -13,15 +12,35 @@ import logo from '../assets/icons/logo.png';
 
 function Navbar() {
   const token = localStorage.getItem('token');
-  const storedUser = localStorage.getItem('user');
-  const user = storedUser ? JSON.parse(storedUser) : null;
+  const [user, setUser] = useState(() => {
+    const storedUser = localStorage.getItem('user');
+    return storedUser ? JSON.parse(storedUser) : null;
+  });
   const isLoggedIn = !!token;
   const username = user?.fullName || '';
   const email = user?.email || '';
+  const profilePicture = user?.profilePicture || '';
+  const initials = username
+    ? username
+        .split(' ')
+        .map((n) => n[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2)
+    : 'U';
 
   const navigate = useNavigate();
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
+
+  useEffect(() => {
+    const syncUser = () => {
+      const stored = localStorage.getItem('user');
+      setUser(stored ? JSON.parse(stored) : null);
+    };
+    window.addEventListener('storage', syncUser);
+    return () => window.removeEventListener('storage', syncUser);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -66,8 +85,16 @@ function Navbar() {
           </div>
           <div className="nav-actions" ref={menuRef}>
             <span className="username">{username}</span>
-            <button className="settings-btn" onClick={() => setShowMenu(!showMenu)}>
-              <FaChevronDown />
+            <button
+              className="settings-btn nav-avatar-btn"
+              onClick={() => setShowMenu(!showMenu)}
+              aria-label="Account menu"
+            >
+              {profilePicture ? (
+                <img src={profilePicture} alt={username} className="nav-avatar-img" />
+              ) : (
+                <span className="nav-avatar-initials">{initials}</span>
+              )}
             </button>
             {showMenu && (
               <div className="settings-menu">

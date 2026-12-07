@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   FaKey,
@@ -14,9 +14,11 @@ import {
   FaTimes,
   FaFileCode,
   FaDownload,
-  FaSpinner
+  FaSpinner,
+  FaCamera
 } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
+import AvatarCropModal from '../components/AvatarCropModal';
 import API_URL from '../config/api';
 import '../css/pages/Settings.css';
 
@@ -68,6 +70,21 @@ function Settings() {
     text: '',
     type: ''
   });
+
+  // Avatar crop states
+  const fileInputRef = useRef(null);
+  const [cropImageSrc, setCropImageSrc] = useState(null);
+
+  const handleAvatarFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      setCropImageSrc(reader.result);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   // Handle URL query parameters from email verification redirect
   useEffect(() => {
@@ -454,8 +471,36 @@ function Settings() {
             {/* LEFT COLUMN: Profile Card */}
             <div className="settings-left-col">
               <div className="settings-card square-profile-card">
-                <div className="profile-avatar-circle">
-                  <span>{initials}</span>
+                <div
+                  className="profile-avatar-wrapper"
+                  onClick={() => fileInputRef.current?.click()}
+                  title="Change Profile Picture"
+                >
+                  <div className="profile-avatar-circle">
+                    {user?.profilePicture ? (
+                      <img
+                        src={user.profilePicture}
+                        alt={user?.fullName || 'Profile'}
+                        className="profile-avatar-img"
+                      />
+                    ) : (
+                      <span>{initials}</span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="avatar-camera-badge"
+                    aria-label="Upload profile picture"
+                  >
+                    <FaCamera />
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleAvatarFileChange}
+                    hidden
+                  />
                 </div>
 
                 <div className="profile-name-section">
@@ -764,12 +809,42 @@ function Settings() {
                   <>
                     <FaSpinner className="export-spinner" />
                     Preparing Export...
-                  </>
+                    {/* Avatar Crop & Angle Modal */}
+      {cropImageSrc && (
+        <AvatarCropModal
+          imageSrc={cropImageSrc}
+          onClose={() => setCropImageSrc(null)}
+          onSuccess={(newUrl, updatedUser) => {
+            if (updatedUser) {
+              setUser(updatedUser);
+            } else {
+              setUser((prev) => ({ ...prev, profilePicture: newUrl }));
+            }
+            setCropImageSrc(null);
+          }}
+        />
+      )}
+    </>
                 ) : (
                   <>
                     <FaDownload />
                     Export My Library
-                  </>
+                    {/* Avatar Crop & Angle Modal */}
+      {cropImageSrc && (
+        <AvatarCropModal
+          imageSrc={cropImageSrc}
+          onClose={() => setCropImageSrc(null)}
+          onSuccess={(newUrl, updatedUser) => {
+            if (updatedUser) {
+              setUser(updatedUser);
+            } else {
+              setUser((prev) => ({ ...prev, profilePicture: newUrl }));
+            }
+            setCropImageSrc(null);
+          }}
+        />
+      )}
+    </>
                 )}
               </button>
 
@@ -865,6 +940,21 @@ function Settings() {
             </form>
           </div>
         </div>
+      )}
+      {/* Avatar Crop & Angle Modal */}
+      {cropImageSrc && (
+        <AvatarCropModal
+          imageSrc={cropImageSrc}
+          onClose={() => setCropImageSrc(null)}
+          onSuccess={(newUrl, updatedUser) => {
+            if (updatedUser) {
+              setUser(updatedUser);
+            } else {
+              setUser((prev) => ({ ...prev, profilePicture: newUrl }));
+            }
+            setCropImageSrc(null);
+          }}
+        />
       )}
     </>
   );

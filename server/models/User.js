@@ -50,6 +50,16 @@ const userSchema = new mongoose.Schema({
     type: Date
   },
 
+  profilePicture: {
+    type: String,
+    default: ''
+  },
+
+  profilePicturePublicId: {
+    type: String,
+    default: ''
+  },
+
   createdAt: {
     type: Date,
     default: Date.now
