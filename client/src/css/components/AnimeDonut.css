@@ -23,6 +23,19 @@
   transition: all 0.25s ease;
 }
 
+.donut-active-sector {
+  animation: donutGlowIn 0.28s ease forwards;
+}
+
+@keyframes donutGlowIn {
+  from {
+    filter: drop-shadow(0 0 0px transparent);
+  }
+  to {
+    filter: drop-shadow(0 0 10px var(--glow-color, rgba(255, 255, 255, 0.5)));
+  }
+}
+
 .chart-center {
   position: absolute;
   inset: 0;

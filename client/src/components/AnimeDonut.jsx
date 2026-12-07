@@ -25,9 +25,9 @@ const renderActiveShape = (props) => {
       startAngle={startAngle}
       endAngle={endAngle}
       fill={fill}
+      className="donut-active-sector"
       style={{
-        filter: `drop-shadow(0 0 8px ${fill}80)`,
-        transition: 'all 0.25s ease'
+        '--glow-color': `${fill}80`
       }}
     />
   );
