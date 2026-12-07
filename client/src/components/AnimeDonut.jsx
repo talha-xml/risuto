@@ -25,10 +25,6 @@ const renderActiveShape = (props) => {
       startAngle={startAngle}
       endAngle={endAngle}
       fill={fill}
-      className="donut-active-sector"
-      style={{
-        '--glow-color': `${fill}80`
-      }}
     />
   );
 };
@@ -84,14 +80,23 @@ function AnimeDonut({ stats }) {
               onMouseEnter={(_, index) => setActiveIndex(index)}
               onMouseLeave={() => setActiveIndex(null)}
             >
-              {data.map((entry, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={COLORS[index]}
-                  opacity={activeIndex === null || activeIndex === index ? 1 : 0.45}
-                  style={{ transition: 'opacity 0.25s ease', cursor: 'pointer' }}
-                />
-              ))}
+              {data.map((entry, index) => {
+                const isActive = activeIndex === index;
+                return (
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index]}
+                    opacity={activeIndex === null || isActive ? 1 : 0.45}
+                    style={{
+                      filter: isActive
+                        ? `drop-shadow(0 0 10px ${COLORS[index]}80)`
+                        : 'drop-shadow(0 0 0px transparent)',
+                      transition: 'filter 0.3s ease, opacity 0.25s ease',
+                      cursor: 'pointer'
+                    }}
+                  />
+                );
+              })}
             </Pie>
 
             <Tooltip />
