@@ -212,7 +212,7 @@ function AvatarCropModal({ imageSrc, onClose, onSuccess }) {
             onClick={handleSave}
             disabled={uploading}
           >
-            <FaCheck /> {uploading ? 'Uploading...' : 'Save Picture'}
+            <FaCheck /> {uploading ? 'Replacing...' : 'Replace'}
           </button>
         </div>
       </div>
