@@ -10,9 +10,7 @@ function RecentlyAdded() {
     const fetchRecent = async () => {
       try {
         const response = await fetch(`${API_URL}/anime/recent`, {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`
-          }
+          credentials: 'include'
         });
 
         const data = await response.json();

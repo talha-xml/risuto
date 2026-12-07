@@ -334,11 +334,19 @@ exports.login = async (req, res) => {
       }
     );
 
+    const isProd = process.env.NODE_ENV === 'production';
+
+    // Set httpOnly cookie
+    res.cookie('token', token, {
+      httpOnly: true,
+      secure: isProd,
+      sameSite: isProd ? 'none' : 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000
+    });
+
     // Send response
     res.status(200).json({
       message: 'Login successful.',
-
-      token,
 
       user: {
         id: user._id,
@@ -353,6 +361,21 @@ exports.login = async (req, res) => {
       message: error.message
     });
   }
+};
+
+// Logout
+exports.logout = (req, res) => {
+  const isProd = process.env.NODE_ENV === 'production';
+
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax'
+  });
+
+  res.status(200).json({
+    message: 'Logged out successfully.'
+  });
 };
 
 // Forgot Password

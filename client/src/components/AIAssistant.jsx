@@ -14,7 +14,7 @@ function AIAssistant() {
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(() => !!localStorage.getItem('token'));
+  const [isLoggedIn, setIsLoggedIn] = useState(() => !!localStorage.getItem('user'));
 
   const location = useLocation();
   const chatRef = useRef(null);
@@ -24,8 +24,8 @@ function AIAssistant() {
   // Sync login status on navigation and storage changes
   useEffect(() => {
     const checkAuth = () => {
-      const token = localStorage.getItem('token');
-      const loggedIn = !!token;
+      const user = localStorage.getItem('user');
+      const loggedIn = !!user;
       setIsLoggedIn(loggedIn);
       if (!loggedIn) {
         setOpen(false);
@@ -119,9 +119,9 @@ function AIAssistant() {
       return;
     }
 
-    const token = localStorage.getItem('token');
+    const user = localStorage.getItem('user');
 
-    if (!token) {
+    if (!user) {
       setMessages((prev) => [
         ...prev,
         {
@@ -146,9 +146,9 @@ function AIAssistant() {
     try {
       const response = await fetch(`${API_URL}/ai`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           message: userMessage

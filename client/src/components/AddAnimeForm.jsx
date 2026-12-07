@@ -54,10 +54,10 @@ function AddAnimeForm({ mode = 'add', anime = null, onSuccess }) {
         mode === 'edit' ? `${API_URL}/anime/${anime._id}` : `${API_URL}/anime`,
         {
           method: mode === 'edit' ? 'PUT' : 'POST',
+          credentials: 'include',
 
           headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${localStorage.getItem('token')}`
+            'Content-Type': 'application/json'
           },
 
           body: JSON.stringify({
@@ -101,9 +101,7 @@ function AddAnimeForm({ mode = 'add', anime = null, onSuccess }) {
     try {
       const response = await fetch(`${API_URL}/anime/${anime._id}`, {
         method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`
-        }
+        credentials: 'include'
       });
 
       const data = await response.json();

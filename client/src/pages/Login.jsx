@@ -29,6 +29,7 @@ function Login() {
     try {
       const response = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json'
         },
@@ -50,7 +51,6 @@ function Login() {
       setMessage(data.message);
       setMessageType('success');
 
-      localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
       navigate('/dashboard');

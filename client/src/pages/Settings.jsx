@@ -114,14 +114,9 @@ function Settings() {
 
   // Fetch fresh user profile
   const fetchUserProfile = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
     try {
       const res = await fetch(`${API_URL}/auth/me`, {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+        credentials: 'include'
       });
 
       if (res.ok) {
@@ -158,14 +153,13 @@ function Settings() {
     }
 
     setNameLoading(true);
-    const token = localStorage.getItem('token');
 
     try {
       const res = await fetch(`${API_URL}/auth/profile`, {
         method: 'PATCH',
+        credentials: 'include',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           fullName: fullNameInput.trim()
@@ -209,25 +203,13 @@ function Settings() {
 
   // Offline HTML export
   const handleHTMLExport = async () => {
-    const token = localStorage.getItem('token');
-
-    if (!token) {
-      setExportMessage({
-        text: 'Your session has expired. Please log in again.',
-        type: 'error'
-      });
-      return;
-    }
-
     setExportingHTML(true);
     setExportMessage({ text: '', type: '' });
 
     try {
       const response = await fetch(`${API_URL}/anime/export/html`, {
         method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+        credentials: 'include'
       });
 
       if (!response.ok) {
@@ -296,14 +278,13 @@ function Settings() {
     }
 
     setPassLoading(true);
-    const token = localStorage.getItem('token');
 
     try {
       const res = await fetch(`${API_URL}/auth/change-password`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           currentPassword,
@@ -354,14 +335,13 @@ function Settings() {
     }
 
     setEmailLoading(true);
-    const token = localStorage.getItem('token');
 
     try {
       const res = await fetch(`${API_URL}/auth/request-email-change`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           newEmail: newEmail.trim(),
@@ -413,14 +393,13 @@ function Settings() {
     }
 
     setDeleteLoading(true);
-    const token = localStorage.getItem('token');
 
     try {
       const res = await fetch(`${API_URL}/auth/delete-account`, {
         method: 'DELETE',
+        credentials: 'include',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           password: deletePassword
@@ -435,7 +414,6 @@ function Settings() {
         return;
       }
 
-      localStorage.removeItem('token');
       localStorage.removeItem('user');
       navigate('/signup');
     } catch (err) {

@@ -12,19 +12,16 @@ function AppContent() {
 
   useEffect(() => {
     const checkUser = async () => {
-      const token = localStorage.getItem('token');
+      const storedUser = localStorage.getItem('user');
 
-      if (!token) return;
+      if (!storedUser) return;
 
       try {
         const response = await fetch(`${API_URL}/auth/me`, {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+          credentials: 'include'
         });
 
         if (!response.ok) {
-          localStorage.removeItem('token');
           localStorage.removeItem('user');
 
           navigate('/login');

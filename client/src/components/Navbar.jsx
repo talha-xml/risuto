@@ -9,14 +9,14 @@ import {
 } from 'react-icons/fa';
 import { useState, useRef, useEffect } from 'react';
 import logo from '../assets/icons/logo.png';
+import API_URL from '../config/api';
 
 function Navbar() {
-  const token = localStorage.getItem('token');
   const [user, setUser] = useState(() => {
     const storedUser = localStorage.getItem('user');
     return storedUser ? JSON.parse(storedUser) : null;
   });
-  const isLoggedIn = !!token;
+  const isLoggedIn = !!user;
   const username = user?.fullName || '';
   const email = user?.email || '';
   const profilePicture = user?.profilePicture || '';
@@ -54,9 +54,17 @@ function Navbar() {
     };
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
+  const handleLogout = async () => {
+    try {
+      await fetch(`${API_URL}/auth/logout`, {
+        method: 'POST',
+        credentials: 'include'
+      });
+    } catch (err) {
+      console.error('Logout error:', err);
+    }
     localStorage.removeItem('user');
+    setUser(null);
     setShowMenu(false);
     navigate('/login');
   };

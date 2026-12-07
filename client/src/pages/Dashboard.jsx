@@ -18,12 +18,8 @@ function Dashboard() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const token = localStorage.getItem('token');
-
         const response = await fetch(`${API_URL}/anime/stats`, {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+          credentials: 'include'
         });
 
         const data = await response.json();

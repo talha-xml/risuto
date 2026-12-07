@@ -18,6 +18,7 @@ const upload = multer({
 const {
   signup,
   login,
+  logout,
   verifyEmail,
   forgotPassword,
   resetPassword,
@@ -32,6 +33,7 @@ const {
 
 router.post('/signup', signup);
 router.post('/login', login);
+router.post('/logout', logout);
 router.get('/verify/:token', verifyEmail);
 router.post('/forgot-password', forgotPassword);
 router.post('/reset-password', resetPassword);

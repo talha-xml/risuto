@@ -96,12 +96,9 @@ function AvatarCropModal({ imageSrc, onClose, onSuccess }) {
       const formData = new FormData();
       formData.append('avatar', croppedBlob, 'avatar.jpg');
 
-      const token = localStorage.getItem('token');
       const res = await fetch(`${API_URL}/auth/profile-picture`, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`
-        },
+        credentials: 'include',
         body: formData
       });
 
