@@ -5,7 +5,6 @@ import {
   FaKey,
   FaEnvelope,
   FaTrashAlt,
-  FaSignOutAlt,
   FaEye,
   FaEyeSlash,
   FaCheckCircle,
@@ -254,13 +253,6 @@ function Settings() {
     } finally {
       setExportingHTML(false);
     }
-  };
-
-  // Logout handler
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    navigate('/login');
   };
 
   // Change Password submit
@@ -532,14 +524,6 @@ function Settings() {
                 <div className="square-card-divider"></div>
 
                 <div className="profile-actions-bottom">
-                  <button
-                    type="button"
-                    className="btn-logout"
-                    onClick={handleLogout}
-                  >
-                    <FaSignOutAlt /> Log Out
-                  </button>
-
                   <button
                     type="button"
                     className="btn-delete"

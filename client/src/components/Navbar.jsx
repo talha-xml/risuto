@@ -1,11 +1,12 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   FaChevronDown,
   FaHome,
   FaPlus,
   FaBookOpen,
   FaInfo,
-  FaCog
+  FaCog,
+  FaSignOutAlt
 } from 'react-icons/fa';
 import { useState, useRef, useEffect } from 'react';
 import logo from '../assets/icons/logo.png';
@@ -18,6 +19,7 @@ function Navbar() {
   const username = user?.fullName || '';
   const email = user?.email || '';
 
+  const navigate = useNavigate();
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
 
@@ -32,6 +34,13 @@ function Navbar() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setShowMenu(false);
+    navigate('/login');
+  };
   return (
     <nav className="navbar">
       <Link to={isLoggedIn ? '/dashboard' : '/'} className="logo">
@@ -75,6 +84,11 @@ function Navbar() {
                   <FaInfo />
                   About
                 </Link>
+                <div className="menu-divider"></div>
+                <button className="menu-item" onClick={handleLogout}>
+                  <FaSignOutAlt />
+                  Logout
+                </button>
               </div>
             )}
           </div>
