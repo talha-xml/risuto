@@ -86,8 +86,8 @@
 }
 
 .settings-btn {
-  width: 46px;
-  height: 46px;
+  width: 56px;
+  height: 56px;
   padding: 0;
   display: flex;
   justify-content: center;
@@ -114,7 +114,7 @@
 }
 
 .nav-avatar-initials {
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 0.5px;
@@ -122,7 +122,7 @@
 
 .settings-menu {
   position: absolute;
-  top: 62px;
+  top: 68px;
   right: 0;
   width: 270px;
   background: #171722;
