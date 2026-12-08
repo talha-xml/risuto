@@ -29,6 +29,7 @@ function AIAssistant() {
       setIsLoggedIn(loggedIn);
       if (!loggedIn) {
         setOpen(false);
+        setMessages([]);
       }
     };
 
@@ -119,6 +120,12 @@ function AIAssistant() {
       return;
     }
 
+    // Keep the most recent 10 messages for conversational context
+    const conversationHistory = messages.slice(-10).map((msg) => ({
+      role: msg.role === 'ai' ? 'assistant' : 'user',
+      content: msg.text
+    }));
+
     const user = localStorage.getItem('user');
 
     if (!user) {
@@ -151,7 +158,8 @@ function AIAssistant() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          message: userMessage
+          message: userMessage,
+          conversationHistory
         })
       });
 

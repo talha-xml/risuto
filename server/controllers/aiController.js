@@ -10,6 +10,27 @@ const {
 const { analyzeQuestionPrompt, buildFinalSystemPrompt } = require('../prompts/aiPrompts');
 const Anime = require('../models/Anime');
 
+// Validate and limit conversation history
+const sanitizeConversationHistory = (history) => {
+  if (!Array.isArray(history)) {
+    return [];
+  }
+
+  return history
+    .filter(
+      (item) =>
+        item &&
+        ['user', 'assistant'].includes(item.role) &&
+        typeof item.content === 'string' &&
+        item.content.trim()
+    )
+    .slice(-10)
+    .map((item) => ({
+      role: item.role,
+      content: item.content.trim().slice(0, 4000)
+    }));
+};
+
 const getLLMConfig = () => {
   const baseUrl = (process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/$/, '');
   const model = process.env.LLM_MODEL || 'qwen/qwen3.8-27b';
@@ -22,13 +43,21 @@ const stripThinking = (text) => {
   return text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 };
 
-const callLLM = async ({ systemPrompt, userMessage, temperature = 0.2, maxTokens = 350, jsonMode = false }) => {
+const callLLM = async ({
+  systemPrompt,
+  userMessage,
+  conversationHistory = [],
+  temperature = 0.2,
+  maxTokens = 350,
+  jsonMode = false
+}) => {
   const { baseUrl, model, apiKey } = getLLMConfig();
 
   const payload = {
     model,
     messages: [
       { role: 'system', content: systemPrompt },
+      ...sanitizeConversationHistory(conversationHistory),
       { role: 'user', content: userMessage }
     ],
     temperature,
@@ -51,10 +80,11 @@ const callLLM = async ({ systemPrompt, userMessage, temperature = 0.2, maxTokens
 };
 
 // Analyze what the user is asking
-const analyzeQuestion = async (message) => {
+const analyzeQuestion = async (message, conversationHistory = []) => {
   const raw = await callLLM({
     systemPrompt: analyzeQuestionPrompt,
     userMessage: message,
+    conversationHistory,
     temperature: 0,
     maxTokens: 512,
     jsonMode: true
@@ -96,7 +126,8 @@ const generateFinalResponse = async (
   intent,
   source,
   anilistData = null,
-  libraryData = null
+  libraryData = null,
+  conversationHistory = []
 ) => {
   const systemPrompt = buildFinalSystemPrompt({
     message,
@@ -109,6 +140,7 @@ const generateFinalResponse = async (
   return callLLM({
     systemPrompt,
     userMessage: message,
+    conversationHistory,
     temperature: 0.2,
     maxTokens: 1024
   });
@@ -117,7 +149,7 @@ const generateFinalResponse = async (
 // Main AI controller
 exports.askAI = async (req, res) => {
   try {
-    const { message } = req.body;
+    const { message, conversationHistory: rawConversationHistory } = req.body;
 
     // Validate the message
     if (!message || !message.trim()) {
@@ -127,6 +159,7 @@ exports.askAI = async (req, res) => {
     }
 
     const userMessage = message.trim();
+    const conversationHistory = sanitizeConversationHistory(rawConversationHistory);
 
     if (!process.env.GROQ_API_KEY) {
       return res.status(500).json({
@@ -149,7 +182,7 @@ exports.askAI = async (req, res) => {
     });
 
     // Analyze the question
-    const analysis = await analyzeQuestion(userMessage);
+    const analysis = await analyzeQuestion(userMessage, conversationHistory);
 
     console.log('QUESTION ANALYSIS:', analysis);
 
@@ -183,10 +216,13 @@ exports.askAI = async (req, res) => {
             anilistData = {
               title: raw.title?.english || raw.title?.romaji,
               recommendations: raw.recommendations?.nodes
-                ?.filter((n) => !n.mediaRecommendation?.type || n.mediaRecommendation.type === 'ANIME')
+                ?.filter(
+                  (n) => !n.mediaRecommendation?.type || n.mediaRecommendation.type === 'ANIME'
+                )
                 ?.slice(0, 5)
                 ?.map((n) => ({
-                  title: n.mediaRecommendation?.title?.english || n.mediaRecommendation?.title?.romaji,
+                  title:
+                    n.mediaRecommendation?.title?.english || n.mediaRecommendation?.title?.romaji,
                   genres: n.mediaRecommendation?.genres,
                   score: n.mediaRecommendation?.averageScore
                 }))
@@ -213,7 +249,8 @@ exports.askAI = async (req, res) => {
             anilistData = {
               title: raw.title?.english || raw.title?.romaji,
               recommendations: raw.recommendations?.nodes?.slice(0, 5)?.map((n) => ({
-                title: n.mediaRecommendation?.title?.english || n.mediaRecommendation?.title?.romaji,
+                title:
+                  n.mediaRecommendation?.title?.english || n.mediaRecommendation?.title?.romaji,
                 genres: n.mediaRecommendation?.genres
               }))
             };
@@ -286,7 +323,11 @@ exports.askAI = async (req, res) => {
     }
 
     // Handle anime relation questions
-    else if (intent === 'anime_relations' && (source === 'anilist' || source === 'both') && sourceAnimeTitle) {
+    else if (
+      intent === 'anime_relations' &&
+      (source === 'anilist' || source === 'both') &&
+      sourceAnimeTitle
+    ) {
       console.log('Getting AniList relations for:', sourceAnimeTitle);
 
       const raw = await getAnimeInfo(sourceAnimeTitle);
@@ -305,7 +346,11 @@ exports.askAI = async (req, res) => {
     }
 
     // Handle airing questions
-    else if (intent === 'airing_information' && (source === 'anilist' || source === 'both') && sourceAnimeTitle) {
+    else if (
+      intent === 'airing_information' &&
+      (source === 'anilist' || source === 'both') &&
+      sourceAnimeTitle
+    ) {
       console.log('Getting AniList airing information for:', sourceAnimeTitle);
 
       const raw = await searchAnime(sourceAnimeTitle);
@@ -327,15 +372,17 @@ exports.askAI = async (req, res) => {
       intent,
       source,
       anilistData,
-      libraryData
+      libraryData,
+      conversationHistory
     );
 
-    console.log('GEMINI RESPONSE:', response);
+    console.log('GROQ RESPONSE:', response);
 
     // Validate the response
     if (!response) {
       return res.status(200).json({
-        response: "I couldn't find any information on that. Perhaps you meant someone else or typed the spelling incorrectly?"
+        response:
+          "I couldn't find any information on that. Perhaps you meant someone else or typed the spelling incorrectly?"
       });
     }
 
