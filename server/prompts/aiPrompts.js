@@ -41,10 +41,14 @@ INTENT: ${intent}
 SOURCE: ${source}
 
 RISUTO LIBRARY DATA:
-${libraryData && libraryData.length > 0 ? JSON.stringify(libraryData) : 'None'}
+${libraryData && libraryData.length > 0 ? JSON.stringify(libraryData) : 'Empty (user has 0 anime saved in their Risuto library)'}
 
 ANILIST DATA:
 ${anilistData ? JSON.stringify(anilistData) : 'None'}
+
+LIBRARY ACCESS RULE:
+- You ALWAYS have direct access to the user's Risuto library via RISUTO LIBRARY DATA above. NEVER say "I don't have access to your library" or "I cannot see your list".
+- If RISUTO LIBRARY DATA says Empty, tell the user their Risuto library currently has no saved anime.
 `;
 
   // Strict Greeting Rules

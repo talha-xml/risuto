@@ -56,7 +56,7 @@ const analyzeQuestion = async (message) => {
     systemPrompt: analyzeQuestionPrompt,
     userMessage: message,
     temperature: 0,
-    maxTokens: 180,
+    maxTokens: 512,
     jsonMode: true
   });
 
@@ -110,7 +110,7 @@ const generateFinalResponse = async (
     systemPrompt,
     userMessage: message,
     temperature: 0.2,
-    maxTokens: 350
+    maxTokens: 1024
   });
 };
 
@@ -150,14 +150,20 @@ exports.askAI = async (req, res) => {
     const characterName = analysis.character;
 
     let anilistData = null;
-    let libraryData = [];
+    let libraryData = animeList.slice(0, 50).map((anime) => ({
+      title: anime.title,
+      status: anime.status,
+      genres: anime.genres,
+      favorite: anime.favorite,
+      priority: anime.priority
+    }));
 
     // Handle recommendation questions
     if (intent === 'recommendation') {
       if (source === 'risuto') {
         console.log('Using Risuto library for recommendations.');
 
-        libraryData = animeList
+        const planToWatch = animeList
           .filter((anime) => anime.status === 'Plan to Watch')
           .slice(0, 15)
           .map((anime) => ({
@@ -167,6 +173,10 @@ exports.askAI = async (req, res) => {
             favorite: anime.favorite,
             priority: anime.priority
           }));
+
+        if (planToWatch.length > 0) {
+          libraryData = planToWatch;
+        }
       } else if (source === 'anilist') {
         if (sourceAnimeTitle) {
           console.log('Getting AniList recommendations for:', sourceAnimeTitle);
