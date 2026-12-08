@@ -48,11 +48,16 @@ ${
 }
 
 ANILIST DATA:
-${anilistData ? JSON.stringify(anilistData) : 'None'}
+${anilistData ? JSON.stringify(anilistData) : 'Not queried for this message'}
 
 LIBRARY ACCESS RULE:
 - You ALWAYS have direct access to the user's Risuto library via RISUTO LIBRARY DATA above. NEVER say "I don't have access to your library" or "I cannot see your list".
 - If RISUTO LIBRARY DATA says Empty, tell the user their Risuto library currently has no saved anime.
+
+ANILIST ACCESS RULE:
+- You DO have live access to AniList via the Risuto backend whenever an anime, character, airing schedule, or recommendation is queried.
+- NEVER say "I cannot communicate with the AniList API" or "I don't have access to AniList".
+- If ANILIST DATA says "Not queried for this message", it just means no specific anime or character was requested in this message—offer to look up any anime or character on AniList if they name one.
 `;
 
   // Strict Greeting Rules

@@ -10,7 +10,8 @@ const anilistRequest = async (query, variables = {}) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Accept: 'application/json'
+        Accept: 'application/json',
+        'User-Agent': 'Risuto-App/1.0'
       },
       body: JSON.stringify({
         query,

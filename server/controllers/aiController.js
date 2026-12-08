@@ -224,9 +224,9 @@ exports.askAI = async (req, res) => {
       }
     }
 
-    // Handle anime information questions
+    // Handle anime information / general / comparison questions
     else if (
-      (intent === 'anime_information' || intent === 'general_anime') &&
+      (intent === 'anime_information' || intent === 'general_anime' || intent === 'comparison') &&
       (source === 'anilist' || source === 'both') &&
       sourceAnimeTitle
     ) {
