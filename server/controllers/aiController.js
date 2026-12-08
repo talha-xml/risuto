@@ -24,7 +24,8 @@ const analyzeQuestion = async (message) => {
     config: {
       systemInstruction: analyzeQuestionPrompt,
       temperature: 0,
-      maxOutputTokens: 180
+      maxOutputTokens: 180,
+      responseMimeType: 'application/json'
     }
   });
 
@@ -323,7 +324,7 @@ exports.askAI = async (req, res) => {
     console.error('RISUTO AI ERROR:', error);
 
     return res.status(500).json({
-      message: 'Risuto AI encountered an error. Please try again later.'
+      message: error.message || 'Risuto AI encountered an error. Please try again later.'
     });
   }
 };
