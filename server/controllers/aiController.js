@@ -14,19 +14,24 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY
 });
 
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+
 // Analyze what the user is asking
 const analyzeQuestion = async (message) => {
-  const interaction = await ai.interactions.create({
-    model: 'gemini-3.5-flash-lite',
-    input: message,
-    system_instruction: analyzeQuestionPrompt,
-    generation_config: {
+  const response = await ai.models.generateContent({
+    model: GEMINI_MODEL,
+    contents: message,
+    config: {
+      systemInstruction: analyzeQuestionPrompt,
       temperature: 0,
-      max_output_tokens: 180
+      maxOutputTokens: 180
     }
   });
 
-  const result = interaction.output_text?.trim();
+  const result = response.text
+    ?.trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '');
   console.log('QUESTION ANALYSIS:', result);
 
   if (!result) {
@@ -69,17 +74,17 @@ const generateFinalResponse = async (
     libraryData
   });
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-3.5-flash-lite',
-    input: message,
-    system_instruction: systemPrompt,
-    generation_config: {
+  const response = await ai.models.generateContent({
+    model: GEMINI_MODEL,
+    contents: message,
+    config: {
+      systemInstruction: systemPrompt,
       temperature: 0.2,
-      max_output_tokens: 350
+      maxOutputTokens: 350
     }
   });
 
-  return interaction.output_text?.trim();
+  return response.text?.trim();
 };
 
 // Main AI controller
@@ -95,6 +100,12 @@ exports.askAI = async (req, res) => {
     }
 
     const userMessage = message.trim();
+
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(500).json({
+        message: 'Risuto AI is not configured (missing GEMINI_API_KEY).'
+      });
+    }
 
     // Get the user's anime library
     const animeList = await Anime.find({
@@ -311,8 +322,8 @@ exports.askAI = async (req, res) => {
   } catch (error) {
     console.error('RISUTO AI ERROR:', error);
 
-    return res.status(200).json({
-      response: "I couldn't find the information you were looking for. Perhaps you meant someone else or incorrectly typed the spelling?"
+    return res.status(500).json({
+      message: 'Risuto AI encountered an error. Please try again later.'
     });
   }
 };
