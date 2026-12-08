@@ -80,13 +80,12 @@ const callLLM = async ({
 };
 
 // Analyze what the user is asking
-const analyzeQuestion = async (message, conversationHistory = []) => {
+const analyzeQuestion = async (message) => {
   const raw = await callLLM({
     systemPrompt: analyzeQuestionPrompt,
     userMessage: message,
-    conversationHistory,
     temperature: 0,
-    maxTokens: 600
+    maxTokens: 800
   });
 
   const result = raw
@@ -96,7 +95,8 @@ const analyzeQuestion = async (message, conversationHistory = []) => {
   console.log('QUESTION ANALYSIS:', result);
 
   if (!result) {
-    throw new Error('LLM did not analyze the question.');
+    console.warn('LLM did not analyze the question; using fallback analysis.');
+    return { intent: 'general_anime', source: 'both', anime: null, character: null };
   }
 
   try {
@@ -104,7 +104,7 @@ const analyzeQuestion = async (message, conversationHistory = []) => {
     return JSON.parse(jsonMatch ? jsonMatch[0] : result);
   } catch (error) {
     console.error('QUESTION ANALYSIS JSON ERROR:', result);
-    throw new Error('LLM returned invalid question analysis.');
+    return { intent: 'general_anime', source: 'both', anime: null, character: null };
   }
 };
 
@@ -182,7 +182,7 @@ exports.askAI = async (req, res) => {
     });
 
     // Analyze the question
-    const analysis = await analyzeQuestion(userMessage, conversationHistory);
+    const analysis = await analyzeQuestion(userMessage);
 
     console.log('QUESTION ANALYSIS:', analysis);
 
