@@ -24,10 +24,10 @@ const sanitizeConversationHistory = (history) => {
         typeof item.content === 'string' &&
         item.content.trim()
     )
-    .slice(-10)
+    .slice(-6)
     .map((item) => ({
       role: item.role,
-      content: item.content.trim().slice(0, 4000)
+      content: item.content.trim().slice(0, 800)
     }));
 };
 
@@ -41,6 +41,21 @@ const getLLMConfig = () => {
 const stripThinking = (text) => {
   if (!text) return '';
   return text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const getRetryDelayMs = (error) => {
+  const retryAfter = error.response?.headers?.['retry-after'];
+  if (retryAfter && !Number.isNaN(Number(retryAfter))) {
+    return Math.min(Math.max(Number(retryAfter) * 1000, 300), 4000);
+  }
+  const msg = error.response?.data?.error?.message || '';
+  const msMatch = msg.match(/try again in\s+([\d.]+)ms/i);
+  if (msMatch) return Math.min(Math.max(Math.ceil(Number(msMatch[1])) + 100, 300), 4000);
+  const sMatch = msg.match(/try again in\s+([\d.]+)s/i);
+  if (sMatch) return Math.min(Math.max(Math.ceil(Number(sMatch[1]) * 1000) + 100, 300), 4000);
+  return 1000;
 };
 
 const callLLM = async ({
@@ -68,15 +83,28 @@ const callLLM = async ({
     payload.response_format = { type: 'json_object' };
   }
 
-  const { data } = await axios.post(`${baseUrl}/chat/completions`, payload, {
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json'
-    },
-    timeout: 30000
-  });
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const { data } = await axios.post(`${baseUrl}/chat/completions`, payload, {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        timeout: 30000
+      });
 
-  return stripThinking(data?.choices?.[0]?.message?.content);
+      return stripThinking(data?.choices?.[0]?.message?.content);
+    } catch (error) {
+      if (error.response?.status === 429 && attempt < maxAttempts) {
+        const delayMs = getRetryDelayMs(error);
+        console.warn(`Groq rate limit hit (attempt ${attempt}/${maxAttempts}), retrying in ${delayMs}ms...`);
+        await sleep(delayMs);
+        continue;
+      }
+      throw error;
+    }
+  }
 };
 
 // Analyze what the user is asking

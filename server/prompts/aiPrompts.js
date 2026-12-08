@@ -43,6 +43,24 @@ Examples:
 {"intent":"anime_information","anime":"One Piece","character":null,"source":"anilist"}
 {"intent":"airing_information","anime":"One Piece","character":null,"source":"anilist"}`;
 
+// Format library compactly to save input tokens
+const formatCompactLibrary = (libraryData) => {
+  if (!libraryData || libraryData.length === 0) {
+    return 'Empty (user has 0 anime saved in their Risuto library)';
+  }
+  return libraryData
+    .map((a) => {
+      const parts = [a.status];
+      if (a.genres?.length) parts.push(a.genres.join(','));
+      if (a.priority && a.priority !== 'Normal') parts.push(`${a.priority} priority`);
+      if (a.favorite) parts.push('Favorite');
+      if (a.mature) parts.push('Mature');
+      if (a.matchedWith) parts.push(`matches:${a.matchedWith}`);
+      return `- ${a.title} [${parts.join(' | ')}]`;
+    })
+    .join('\n');
+};
+
 // Build the final Groq system prompt
 const buildFinalSystemPrompt = ({ message, intent, source, anilistData, libraryData }) => {
   let systemPrompt = `You are Risuto AI, a knowledgeable and friendly anime assistant. You ONLY answer anime-related questions.
@@ -62,11 +80,7 @@ INTENT: ${intent}
 SOURCE: ${source}
 
 RISUTO LIBRARY DATA:
-${
-  libraryData && libraryData.length > 0
-    ? JSON.stringify(libraryData)
-    : 'Empty (user has 0 anime saved in their Risuto library)'
-}
+${formatCompactLibrary(libraryData)}
 
 ANILIST DATA:
 ${anilistData ? JSON.stringify(anilistData) : 'Not queried for this message'}
