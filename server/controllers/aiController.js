@@ -137,7 +137,16 @@ exports.askAI = async (req, res) => {
     // Get the user's anime library
     const animeList = await Anime.find({
       user: req.user.id
-    }).select('title status genres favorite priority');
+    }).select('title status genres favorite priority mature');
+
+    const formatLibraryAnime = (anime) => ({
+      title: anime.title,
+      status: anime.status,
+      genres: anime.genres,
+      favorite: anime.favorite,
+      priority: anime.priority,
+      mature: Boolean(anime.mature)
+    });
 
     // Analyze the question
     const analysis = await analyzeQuestion(userMessage);
@@ -150,13 +159,7 @@ exports.askAI = async (req, res) => {
     const characterName = analysis.character;
 
     let anilistData = null;
-    let libraryData = animeList.slice(0, 50).map((anime) => ({
-      title: anime.title,
-      status: anime.status,
-      genres: anime.genres,
-      favorite: anime.favorite,
-      priority: anime.priority
-    }));
+    let libraryData = animeList.slice(0, 50).map(formatLibraryAnime);
 
     // Handle recommendation questions
     if (intent === 'recommendation') {
@@ -166,13 +169,7 @@ exports.askAI = async (req, res) => {
         const planToWatch = animeList
           .filter((anime) => anime.status === 'Plan to Watch')
           .slice(0, 15)
-          .map((anime) => ({
-            title: anime.title,
-            status: anime.status,
-            genres: anime.genres,
-            favorite: anime.favorite,
-            priority: anime.priority
-          }));
+          .map(formatLibraryAnime);
 
         if (planToWatch.length > 0) {
           libraryData = planToWatch;
@@ -209,9 +206,7 @@ exports.askAI = async (req, res) => {
               .filter((match) => match.libraryAnime.status === 'Plan to Watch')
               .slice(0, 10)
               .map((match) => ({
-                title: match.libraryAnime.title,
-                status: match.libraryAnime.status,
-                genres: match.libraryAnime.genres,
+                ...formatLibraryAnime(match.libraryAnime),
                 matchedWith: match.anilistAnime?.title?.english || match.anilistAnime?.title?.romaji
               }));
 
@@ -230,7 +225,11 @@ exports.askAI = async (req, res) => {
     }
 
     // Handle anime information questions
-    else if (intent === 'anime_information' && source === 'anilist' && sourceAnimeTitle) {
+    else if (
+      (intent === 'anime_information' || intent === 'general_anime') &&
+      (source === 'anilist' || source === 'both') &&
+      sourceAnimeTitle
+    ) {
       console.log('Getting AniList anime information for:', sourceAnimeTitle);
 
       const raw = await getAnimeInfo(sourceAnimeTitle);
@@ -262,26 +261,14 @@ exports.askAI = async (req, res) => {
       if (sourceAnimeTitle) {
         libraryData = animeList
           .filter((anime) => anime.title.toLowerCase().includes(sourceAnimeTitle.toLowerCase()))
-          .map((anime) => ({
-            title: anime.title,
-            status: anime.status,
-            genres: anime.genres,
-            favorite: anime.favorite,
-            priority: anime.priority
-          }));
+          .map(formatLibraryAnime);
       } else {
-        libraryData = animeList.slice(0, 15).map((anime) => ({
-          title: anime.title,
-          status: anime.status,
-          genres: anime.genres,
-          favorite: anime.favorite,
-          priority: anime.priority
-        }));
+        libraryData = animeList.slice(0, 15).map(formatLibraryAnime);
       }
     }
 
     // Handle character information
-    else if (intent === 'character_information' && source === 'anilist' && characterName) {
+    else if (intent === 'character_information' && characterName) {
       console.log('Getting AniList character information for:', characterName);
 
       const raw = await getCharacterInfo(characterName);
@@ -299,7 +286,7 @@ exports.askAI = async (req, res) => {
     }
 
     // Handle anime relation questions
-    else if (intent === 'anime_relations' && source === 'anilist' && sourceAnimeTitle) {
+    else if (intent === 'anime_relations' && (source === 'anilist' || source === 'both') && sourceAnimeTitle) {
       console.log('Getting AniList relations for:', sourceAnimeTitle);
 
       const raw = await getAnimeInfo(sourceAnimeTitle);
@@ -318,7 +305,7 @@ exports.askAI = async (req, res) => {
     }
 
     // Handle airing questions
-    else if (intent === 'airing_information' && source === 'anilist' && sourceAnimeTitle) {
+    else if (intent === 'airing_information' && (source === 'anilist' || source === 'both') && sourceAnimeTitle) {
       console.log('Getting AniList airing information for:', sourceAnimeTitle);
 
       const raw = await searchAnime(sourceAnimeTitle);
