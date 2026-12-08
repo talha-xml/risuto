@@ -1,4 +1,4 @@
-const { GoogleGenAI } = require('@google/genai');
+const axios = require('axios');
 const {
   searchAnime,
   getAnimeInfo,
@@ -10,40 +10,71 @@ const {
 const { analyzeQuestionPrompt, buildFinalSystemPrompt } = require('../prompts/aiPrompts');
 const Anime = require('../models/Anime');
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY
-});
+const getLLMConfig = () => {
+  const baseUrl = (process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/$/, '');
+  const model = process.env.LLM_MODEL || 'qwen/qwen3.8-27b';
+  const apiKey = process.env.GROQ_API_KEY;
+  return { baseUrl, model, apiKey };
+};
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const stripThinking = (text) => {
+  if (!text) return '';
+  return text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+};
+
+const callLLM = async ({ systemPrompt, userMessage, temperature = 0.2, maxTokens = 350, jsonMode = false }) => {
+  const { baseUrl, model, apiKey } = getLLMConfig();
+
+  const payload = {
+    model,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userMessage }
+    ],
+    temperature,
+    max_tokens: maxTokens
+  };
+
+  if (jsonMode) {
+    payload.response_format = { type: 'json_object' };
+  }
+
+  const { data } = await axios.post(`${baseUrl}/chat/completions`, payload, {
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json'
+    },
+    timeout: 30000
+  });
+
+  return stripThinking(data?.choices?.[0]?.message?.content);
+};
 
 // Analyze what the user is asking
 const analyzeQuestion = async (message) => {
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: message,
-    config: {
-      systemInstruction: analyzeQuestionPrompt,
-      temperature: 0,
-      maxOutputTokens: 180,
-      responseMimeType: 'application/json'
-    }
+  const raw = await callLLM({
+    systemPrompt: analyzeQuestionPrompt,
+    userMessage: message,
+    temperature: 0,
+    maxTokens: 180,
+    jsonMode: true
   });
 
-  const result = response.text
-    ?.trim()
+  const result = raw
     .replace(/^```(?:json)?\s*/i, '')
-    .replace(/\s*```$/, '');
+    .replace(/\s*```$/, '')
+    .trim();
   console.log('QUESTION ANALYSIS:', result);
 
   if (!result) {
-    throw new Error('Gemini did not analyze the question.');
+    throw new Error('LLM did not analyze the question.');
   }
 
   try {
     return JSON.parse(result);
   } catch (error) {
     console.error('QUESTION ANALYSIS JSON ERROR:', result);
-    throw new Error('Gemini returned invalid question analysis.');
+    throw new Error('LLM returned invalid question analysis.');
   }
 };
 
@@ -59,7 +90,7 @@ const cleanText = (text, maxLength = 220) => {
   return cleaned.length > maxLength ? `${cleaned.slice(0, maxLength)}...` : cleaned;
 };
 
-// Create the final Gemini response
+// Create the final LLM response
 const generateFinalResponse = async (
   message,
   intent,
@@ -75,17 +106,12 @@ const generateFinalResponse = async (
     libraryData
   });
 
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: message,
-    config: {
-      systemInstruction: systemPrompt,
-      temperature: 0.2,
-      maxOutputTokens: 350
-    }
+  return callLLM({
+    systemPrompt,
+    userMessage: message,
+    temperature: 0.2,
+    maxTokens: 350
   });
-
-  return response.text?.trim();
 };
 
 // Main AI controller
@@ -102,9 +128,9 @@ exports.askAI = async (req, res) => {
 
     const userMessage = message.trim();
 
-    if (!process.env.GEMINI_API_KEY) {
+    if (!process.env.GROQ_API_KEY) {
       return res.status(500).json({
-        message: 'Risuto AI is not configured (missing GEMINI_API_KEY).'
+        message: 'Risuto AI is not configured (missing GROQ_API_KEY).'
       });
     }
 
@@ -321,10 +347,11 @@ exports.askAI = async (req, res) => {
       response
     });
   } catch (error) {
-    console.error('RISUTO AI ERROR:', error);
+    const errMsg = error.response?.data?.error?.message || error.message;
+    console.error('RISUTO AI ERROR:', errMsg);
 
     return res.status(500).json({
-      message: error.message || 'Risuto AI encountered an error. Please try again later.'
+      message: errMsg || 'Risuto AI encountered an error. Please try again later.'
     });
   }
 };
