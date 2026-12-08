@@ -41,7 +41,11 @@ INTENT: ${intent}
 SOURCE: ${source}
 
 RISUTO LIBRARY DATA:
-${libraryData && libraryData.length > 0 ? JSON.stringify(libraryData) : 'Empty (user has 0 anime saved in their Risuto library)'}
+${
+  libraryData && libraryData.length > 0
+    ? JSON.stringify(libraryData)
+    : 'Empty (user has 0 anime saved in their Risuto library)'
+}
 
 ANILIST DATA:
 ${anilistData ? JSON.stringify(anilistData) : 'None'}
@@ -122,7 +126,7 @@ RECOMMENDATION RULES:
 
     if (source === 'risuto') {
       systemPrompt += `
-- Only recommend anime from the provided Risuto library that have the status "Plan to Watch".
+- Only recommend anime from the provided Risuto library having any status.
 `;
     }
   } else {
