@@ -86,8 +86,7 @@ const analyzeQuestion = async (message, conversationHistory = []) => {
     userMessage: message,
     conversationHistory,
     temperature: 0,
-    maxTokens: 512,
-    jsonMode: true
+    maxTokens: 600
   });
 
   const result = raw
@@ -101,7 +100,8 @@ const analyzeQuestion = async (message, conversationHistory = []) => {
   }
 
   try {
-    return JSON.parse(result);
+    const jsonMatch = result.match(/\{[\s\S]*\}/);
+    return JSON.parse(jsonMatch ? jsonMatch[0] : result);
   } catch (error) {
     console.error('QUESTION ANALYSIS JSON ERROR:', result);
     throw new Error('LLM returned invalid question analysis.');
