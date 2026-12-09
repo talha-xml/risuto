@@ -13,10 +13,13 @@ import {
   FaCompass,
   FaPauseCircle,
   FaTag,
-  FaPlus
+  FaPlus,
+  FaRobot,
+  FaChartPie,
+  FaShieldAlt
 } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
-import { SiReact, SiExpress, SiMongodb } from 'react-icons/si';
+import { SiReact, SiExpress, SiMongodb, SiAnilist, SiCloudinary } from 'react-icons/si';
 import { PiFlowerLotusBold } from 'react-icons/pi';
 
 function About() {
@@ -121,12 +124,41 @@ function About() {
               <div className="feature-card">
                 <FaCheckCircle className="feature-icon" />
                 <h3>Track Progress</h3>
-                <p>Mark anime as Watched, Watching, Plan to Watch, or On Hold.</p>
+                <p>
+                  Mark anime as Completed, Watching, Incomplete, Plan to Watch, On Hold, or Dropped.
+                </p>
               </div>
               <div className="feature-card">
                 <FaTag className="feature-icon" />
-                <h3>Priority System</h3>
-                <p>Organize your watchlist with High, Normal, or Low priority.</p>
+                <h3>Priority & Tags</h3>
+                <p>
+                  Organize your watchlist with High, Normal, or Low priority, plus Favorite and
+                  Mature flags.
+                </p>
+              </div>
+              <div className="feature-card">
+                <FaRobot className="feature-icon" />
+                <h3>Risuto AI Assistant</h3>
+                <p>
+                  Chat with an AI companion that remembers your session, reads your library, and
+                  fetches live AniList data.
+                </p>
+              </div>
+              <div className="feature-card">
+                <FaChartPie className="feature-icon" />
+                <h3>Analytics & Export</h3>
+                <p>
+                  Explore interactive collection charts and export your entire anime library for
+                  offline viewing.
+                </p>
+              </div>
+              <div className="feature-card">
+                <FaShieldAlt className="feature-icon" />
+                <h3>Secure & Personal</h3>
+                <p>
+                  Protected with httpOnly cookie authentication, custom avatar cropping, and full
+                  account settings.
+                </p>
               </div>
             </div>
           </section>
@@ -200,6 +232,18 @@ function About() {
               <div className="tech-card">
                 <FaCss3Alt />
                 <span>CSS3</span>
+              </div>
+              <div className="tech-card">
+                <FaRobot />
+                <span>Groq AI</span>
+              </div>
+              <div className="tech-card">
+                <SiAnilist />
+                <span>AniList API</span>
+              </div>
+              <div className="tech-card">
+                <SiCloudinary />
+                <span>Cloudinary</span>
               </div>
             </div>
           </section>
