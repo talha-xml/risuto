@@ -35,13 +35,20 @@
 }
 
 .anime-row:hover {
-  border-color: #8b5cf6;
-  transform: translateY(-2px);
+  border-color: #a78bfa;
+  background: #1e172c;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
 }
 
 .anime-row.favorite {
   background: rgba(250, 204, 21, 0.08);
   border-color: rgba(250, 204, 21, 0.25);
+}
+
+.anime-row.favorite:hover {
+  border-color: rgba(250, 204, 21, 0.55);
+  background: rgba(250, 204, 21, 0.12);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.25);
 }
 
 .anime-main {
