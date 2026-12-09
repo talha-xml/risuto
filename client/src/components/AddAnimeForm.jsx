@@ -143,7 +143,7 @@ function AddAnimeForm({ mode = 'add', anime = null, onSuccess }) {
                   What's the Title *
                 </label>
 
-                <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
+                <input placeholder="e.g. Goblin Slayer" type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
               </div>
 
               <div className="form-group">
