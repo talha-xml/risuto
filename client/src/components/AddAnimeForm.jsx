@@ -222,13 +222,13 @@ function AddAnimeForm({ mode = 'add', anime = null, onSuccess }) {
               {/* Toggles */}
 
               <div className="toggle-row">
-                <div className="toggle-card">
+                <label className="toggle-card">
                   <div className="toggle-title">
                     <FaHeart />
                     Favorite
                   </div>
 
-                  <label className="switch">
+                  <span className="switch">
                     <input
                       type="checkbox"
                       checked={favorite}
@@ -236,16 +236,16 @@ function AddAnimeForm({ mode = 'add', anime = null, onSuccess }) {
                     />
 
                     <span className="slider"></span>
-                  </label>
-                </div>
+                  </span>
+                </label>
 
-                <div className="toggle-card">
+                <label className="toggle-card">
                   <div className="toggle-title">
                     <FaExclamationTriangle />
                     Mature
                   </div>
 
-                  <label className="switch">
+                  <span className="switch">
                     <input
                       type="checkbox"
                       checked={mature}
@@ -253,8 +253,8 @@ function AddAnimeForm({ mode = 'add', anime = null, onSuccess }) {
                     />
 
                     <span className="slider"></span>
-                  </label>
-                </div>
+                  </span>
+                </label>
               </div>
             </div>
           </div>
