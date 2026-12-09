@@ -1,4 +1,4 @@
-import { FaExclamationTriangle } from 'react-icons/fa';
+import { FaExclamationTriangle, FaStar } from 'react-icons/fa';
 
 import '../css/components/AnimeRow.css';
 
@@ -30,6 +30,7 @@ function AnimeRow({ anime, onClick }) {
               </span>
             )}
 
+            {anime.favorite && <FaStar className="favorite-icon" />}
             {anime.mature && <FaExclamationTriangle className="mature-icon" />}
           </div>
         </div>

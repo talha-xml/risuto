@@ -121,6 +121,11 @@
   margin-left: 5px;
 }
 
+.favorite-icon {
+  color: #facc15;
+  font-size: 18px;
+}
+
 .mature-icon {
   color: #ef4444;
   font-size: 18px;
@@ -178,6 +183,7 @@
     gap: 6px;
   }
 
+  .favorite-icon,
   .mature-icon {
     font-size: 16px;
   }
