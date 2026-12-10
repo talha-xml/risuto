@@ -1,9 +1,21 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { FaTags, FaChevronDown } from 'react-icons/fa';
 import '../css/components/GenreFilter.css';
 
 function GenreFilter({ genre, setGenre }) {
   const [open, setOpen] = useState(false);
+  const filterRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (filterRef.current && !filterRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
   const genres = [
     'All',
     'Action',
@@ -46,7 +58,7 @@ function GenreFilter({ genre, setGenre }) {
         : `${selectedGenres.length} selected`;
 
   return (
-    <div className="genre-filter">
+    <div className="genre-filter" ref={filterRef}>
       <label>
         <FaTags />
         Genres
