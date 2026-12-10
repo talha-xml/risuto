@@ -22,10 +22,28 @@ function GenreFilter({ genre, setGenre }) {
     'Sports'
   ];
 
+  const selectedGenres = Array.isArray(genre) ? genre : genre ? [genre] : [];
+
   const handleSelect = (item) => {
-    setGenre(item === 'All' ? '' : item);
-    setOpen(false);
+    if (item === 'All') {
+      setGenre([]);
+      return;
+    }
+
+    setGenre((prev) => {
+      const current = Array.isArray(prev) ? prev : prev ? [prev] : [];
+      return current.includes(item)
+        ? current.filter((g) => g !== item)
+        : [...current, item];
+    });
   };
+
+  const buttonLabel =
+    selectedGenres.length === 0
+      ? 'All'
+      : selectedGenres.length <= 2
+        ? selectedGenres.join(', ')
+        : `${selectedGenres.length} selected`;
 
   return (
     <div className="genre-filter">
@@ -33,17 +51,26 @@ function GenreFilter({ genre, setGenre }) {
         <FaTags />
         Genres
       </label>
-      <button className="genre-button" onClick={() => setOpen(!open)}>
-        <span>{genre || 'All'}</span>
+      <button type="button" className="genre-button" onClick={() => setOpen(!open)}>
+        <span>{buttonLabel}</span>
         <FaChevronDown className={open ? 'rotate' : ''} />
       </button>
       {open && (
         <div className="genre-menu">
           {genres.map((item) => (
             <button
+              type="button"
               key={item}
               onClick={() => handleSelect(item)}
-              className={genre === item || (item === 'All' && genre === '') ? 'active' : ''}
+              className={
+                item === 'All'
+                  ? selectedGenres.length === 0
+                    ? 'active'
+                    : ''
+                  : selectedGenres.includes(item)
+                    ? 'active'
+                    : ''
+              }
             >
               {item}
             </button>

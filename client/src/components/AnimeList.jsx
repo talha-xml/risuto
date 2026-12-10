@@ -37,7 +37,9 @@ function AnimeList({
     const matchesPriority =
       priority === '' || priority === 'All Priority' || item.priority === priority;
 
-    const matchesGenre = genre === '' || genre === 'All Genres' || item.genres.includes(genre);
+    const selectedGenres = Array.isArray(genre) ? genre : genre ? [genre] : [];
+    const matchesGenre =
+      selectedGenres.length === 0 || selectedGenres.every((g) => item.genres.includes(g));
 
     return matchesSearch && matchesStatus && matchesPriority && matchesGenre;
   });

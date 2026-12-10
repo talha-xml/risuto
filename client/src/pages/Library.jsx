@@ -16,7 +16,7 @@ function Library() {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [status, setStatus] = useState('');
   const [priority, setPriority] = useState('');
-  const [genre, setGenre] = useState('');
+  const [genre, setGenre] = useState([]);
   const [sort, setSort] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const ANIME_PER_PAGE = 30;
@@ -32,7 +32,7 @@ function Library() {
     setSearch('');
     setStatus('');
     setPriority('');
-    setGenre('');
+    setGenre([]);
     setSort('');
     setFavoritesOnly(false);
   };
