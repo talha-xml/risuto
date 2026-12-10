@@ -43,9 +43,9 @@ function LibraryFilters({
         <CustomDropdown
           label="Priority"
           icon={<FaFlag />}
-          value={priority || 'All Priority'}
+          value={priority || 'All'}
           onChange={setPriority}
-          options={['All Priority', 'Low', 'Normal', 'High']}
+          options={['All', 'Low', 'Normal', 'High']}
         />
       </div>
 
