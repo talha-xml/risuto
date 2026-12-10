@@ -17,7 +17,8 @@
 
 .library-sidebar {
   position: sticky;
-  top: 100px;
+  top: 140px;
+  margin-top: 48px;
   margin-left: -8px;
   width: calc(100% + 18px);
   background: rgba(23, 18, 33, 0.35);

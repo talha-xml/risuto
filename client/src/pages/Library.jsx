@@ -14,6 +14,7 @@ function Library() {
 
   const [search, setSearch] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [matureOnly, setMatureOnly] = useState(false);
   const [status, setStatus] = useState('');
   const [priority, setPriority] = useState('');
   const [genre, setGenre] = useState([]);
@@ -28,6 +29,7 @@ function Library() {
     setGenre([]);
     setSort('');
     setFavoritesOnly(false);
+    setMatureOnly(false);
     setSelectedLetter('');
   };
 
@@ -122,6 +124,8 @@ function Library() {
                 setSort={setSort}
                 favoritesOnly={favoritesOnly}
                 setFavoritesOnly={setFavoritesOnly}
+                matureOnly={matureOnly}
+                setMatureOnly={setMatureOnly}
                 setSearch={setSearch}
               />
             </aside>
@@ -135,6 +139,7 @@ function Library() {
                 genre={genre}
                 sort={sort}
                 favoritesOnly={favoritesOnly}
+                matureOnly={matureOnly}
                 selectedLetter={selectedLetter}
                 setSelectedLetter={setSelectedLetter}
                 refreshAnime={fetchAnime}

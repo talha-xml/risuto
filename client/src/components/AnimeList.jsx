@@ -20,6 +20,7 @@ function AnimeList({
   genre,
   sort,
   favoritesOnly,
+  matureOnly,
   selectedLetter,
   setSelectedLetter,
   refreshAnime
@@ -29,6 +30,10 @@ function AnimeList({
   // Filters
   const filteredAnime = anime.filter((item) => {
     if (favoritesOnly && !item.favorite) {
+      return false;
+    }
+
+    if (matureOnly && !item.mature) {
       return false;
     }
 

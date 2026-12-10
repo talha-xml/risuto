@@ -1,4 +1,4 @@
-import { FaFlag, FaEye, FaSort, FaHeart } from 'react-icons/fa';
+import { FaFlag, FaEye, FaSort, FaHeart, FaExclamationTriangle } from 'react-icons/fa';
 import CustomDropdown from './CustomDropdown';
 import GenreFilter from './GenreFilter';
 import '../css/components/LibraryFilters.css';
@@ -13,7 +13,9 @@ function LibraryFilters({
   sort,
   setSort,
   favoritesOnly,
-  setFavoritesOnly
+  setFavoritesOnly,
+  matureOnly,
+  setMatureOnly
 }) {
   return (
     <div className="library-filters">
@@ -80,6 +82,25 @@ function LibraryFilters({
             type="button"
             className={`toggle-switch ${favoritesOnly ? 'active' : ''}`}
             onClick={() => setFavoritesOnly(!favoritesOnly)}
+          >
+            <span className="toggle-knob"></span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mature */}
+
+      <div className="filter-card">
+        <label className="favorite-label">
+          <FaExclamationTriangle />
+          Mature
+        </label>
+        <div className="favorite-toggle">
+          <span>Mature Only</span>
+          <button
+            type="button"
+            className={`toggle-switch ${matureOnly ? 'active' : ''}`}
+            onClick={() => setMatureOnly(!matureOnly)}
           >
             <span className="toggle-knob"></span>
           </button>
