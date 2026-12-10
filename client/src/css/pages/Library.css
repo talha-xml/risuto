@@ -3,15 +3,15 @@
 }
 
 .library-container {
-  width: min(1240px, 100%);
+  width: min(1440px, 96%);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
 }
 
 .library-layout {
   display: grid;
-  grid-template-columns: 30% 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
@@ -21,7 +21,7 @@
   background: rgba(23, 18, 33, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
-  padding: 20px;
+  padding: 16px;
   backdrop-filter: blur(12px);
 }
 

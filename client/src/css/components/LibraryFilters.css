@@ -6,27 +6,32 @@
   flex-wrap: wrap;
 }
 
+/* Sidebar filter layout */
 .library-sidebar .library-filters {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
   margin: 0;
 }
 
-.library-sidebar .library-filters select,
+/* Individual filter cards */
 .library-sidebar .filter-card {
   width: 100%;
+  min-width: 0;
 }
 
+/* Dropdowns */
 .library-filters select {
-  height: 38px;
-  min-width: 130px;
-  padding: 0 14px;
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  padding: 0 10px;
   background: #1b1529;
   color: #eee;
   border: 1px solid #4f2ca8;
-  border-radius: 20px;
-  font-size: 13px;
+  border-radius: 12px;
+  font-size: 12px;
   cursor: pointer;
   transition: 0.3s;
 }
@@ -41,17 +46,20 @@
   border-color: #c084fc;
 }
 
-.filter-card {
-  width: 190px;
+/* Search row spacing */
+.library-search-row {
+  margin-bottom: 16px;
 }
 
+/* Favorites */
 .favorite-label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: white;
+  font-size: 13px;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .favorite-label svg {
@@ -62,11 +70,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 52px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 10px;
   background: #2b2b3d;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: 12px;
   transition: 0.25s;
 }
 
@@ -77,14 +85,14 @@
 
 .favorite-toggle span {
   color: white;
-  font-size: 0.9rem;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .toggle-switch {
   position: relative;
-  width: 52px;
-  height: 28px;
+  width: 42px;
+  height: 24px;
   flex-shrink: 0;
   border: none;
   border-radius: 999px;
@@ -97,8 +105,8 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: white;
   transition: 0.25s;
@@ -109,9 +117,15 @@
 }
 
 .toggle-switch.active .toggle-knob {
-  transform: translateX(24px);
+  transform: translateX(18px);
 }
 
+/* Favorites spans both columns */
+.library-sidebar .filter-card:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Mobile */
 @media (max-width: 600px) {
   .library-filters {
     width: 100%;
@@ -119,45 +133,27 @@
     margin: 16px 0 25px;
   }
 
-  .filter-card {
-    width: 100%;
-  }
-
-  .library-filters select {
-    width: 100%;
-    min-width: 0;
-    height: 48px;
-    padding: 0 15px;
-    font-size: 0.9rem;
-  }
-
-  .favorite-label {
-    font-size: 0.9rem;
-    margin-bottom: 9px;
-  }
-
-  .favorite-toggle {
-    width: 100%;
-    height: 50px;
-    padding: 0 14px;
-  }
-
-  .favorite-toggle span {
-    font-size: 0.88rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .library-filters {
+  .library-sidebar .library-filters {
     gap: 10px;
   }
 
   .library-filters select {
-    height: 46px;
-    font-size: 0.85rem;
+    height: 42px;
+    font-size: 12px;
   }
 
   .favorite-toggle {
-    height: 48px;
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .library-sidebar .library-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .library-sidebar .filter-card:last-child {
+    grid-column: auto;
   }
 }
