@@ -6,6 +6,18 @@
   flex-wrap: wrap;
 }
 
+.library-sidebar .library-filters {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+}
+
+.library-sidebar .library-filters select,
+.library-sidebar .filter-card {
+  width: 100%;
+}
+
 .library-filters select {
   height: 38px;
   min-width: 130px;

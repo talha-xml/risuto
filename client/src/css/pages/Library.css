@@ -3,8 +3,30 @@
 }
 
 .library-container {
-  width: min(850px, 100%);
+  width: min(1240px, 100%);
   margin: 0 auto;
+  padding: 0 24px;
+}
+
+.library-layout {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.library-sidebar {
+  position: sticky;
+  top: 100px;
+  background: rgba(23, 18, 33, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.library-main {
+  min-width: 0;
 }
 
 .shooting-stars {
@@ -111,6 +133,17 @@
   100% {
     opacity: 0;
     transform: translate(-1400px, 1400px) rotate(135deg) scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .library-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .library-sidebar {
+    position: static;
   }
 }
 

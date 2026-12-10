@@ -101,47 +101,53 @@ function Library() {
             <p>Every story you've watched, every adventure waiting to begin.</p>
           </div>
 
-          <div className="library-search-row">
-            <LibrarySearch search={search} setSearch={setSearch} />
+          <div className="library-layout">
+            <aside className="library-sidebar">
+              <div className="library-search-row">
+                <LibrarySearch search={search} setSearch={setSearch} />
 
-            <button
-              type="button"
-              className="reset-filters-btn"
-              onClick={resetFilters}
-              title="Reset filters"
-              aria-label="Reset filters"
-            >
-              <FaRedoAlt />
-            </button>
+                <button
+                  type="button"
+                  className="reset-filters-btn"
+                  onClick={resetFilters}
+                  title="Reset filters"
+                  aria-label="Reset filters"
+                >
+                  <FaRedoAlt />
+                </button>
+              </div>
+
+              <LibraryFilters
+                status={status}
+                setStatus={setStatus}
+                priority={priority}
+                setPriority={setPriority}
+                genre={genre}
+                setGenre={setGenre}
+                sort={sort}
+                setSort={setSort}
+                favoritesOnly={favoritesOnly}
+                setFavoritesOnly={setFavoritesOnly}
+                setSearch={setSearch}
+              />
+            </aside>
+
+            <div className="library-main">
+              <AnimeList
+                anime={anime}
+                search={search}
+                status={status}
+                priority={priority}
+                genre={genre}
+                sort={sort}
+                favoritesOnly={favoritesOnly}
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+                animePerPage={ANIME_PER_PAGE}
+                refreshAnime={fetchAnime}
+              />
+            </div>
           </div>
-
-          <LibraryFilters
-            status={status}
-            setStatus={setStatus}
-            priority={priority}
-            setPriority={setPriority}
-            genre={genre}
-            setGenre={setGenre}
-            sort={sort}
-            setSort={setSort}
-            favoritesOnly={favoritesOnly}
-            setFavoritesOnly={setFavoritesOnly}
-            setSearch={setSearch}
-          />
-
-          <AnimeList
-            anime={anime}
-            search={search}
-            status={status}
-            priority={priority}
-            genre={genre}
-            sort={sort}
-            favoritesOnly={favoritesOnly}
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
-            animePerPage={ANIME_PER_PAGE}
-            refreshAnime={fetchAnime}
-          />
         </div>
       </main>
     </>
