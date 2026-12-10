@@ -96,10 +96,10 @@ function Library() {
         </div>
 
         <div className="library-container">
-          <div className="library-header">
+          {/* <div className="library-header">
             <h1>Your Anime Journey</h1>
             <p>Every story you've watched, every adventure waiting to begin.</p>
-          </div>
+          </div> */}
 
           <div className="library-layout">
             <aside className="library-sidebar">

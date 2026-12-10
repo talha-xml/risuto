@@ -1,12 +1,5 @@
-import { Link, useNavigate } from 'react-router-dom';
-import {
-  FaHome,
-  FaPlus,
-  FaBookOpen,
-  FaInfo,
-  FaCog,
-  FaSignOutAlt
-} from 'react-icons/fa';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { FaHome, FaPlus, FaBookOpen, FaInfo, FaCog, FaSignOutAlt } from 'react-icons/fa';
 import { useState, useRef, useEffect } from 'react';
 import logo from '../assets/icons/logo.png';
 import API_URL from '../config/api';
@@ -78,18 +71,20 @@ function Navbar() {
       {isLoggedIn ? (
         <>
           <div className="nav-links">
-            <Link to="/dashboard">
+            <NavLink to="/dashboard">
               <FaHome />
               <span>Home</span>
-            </Link>
-            <Link to="/add-anime">
+            </NavLink>
+
+            <NavLink to="/add-anime">
               <FaPlus />
               <span>Anime</span>
-            </Link>
-            <Link to="/library">
+            </NavLink>
+
+            <NavLink to="/library">
               <FaBookOpen />
               <span>Library</span>
-            </Link>
+            </NavLink>
           </div>
           <div className="nav-actions" ref={menuRef}>
             <span className="username">{username}</span>
