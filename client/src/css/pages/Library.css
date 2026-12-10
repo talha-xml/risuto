@@ -18,11 +18,14 @@
 .library-sidebar {
   position: sticky;
   top: 100px;
+  margin-left: -12px;
+  width: calc(100% + 18px);
   background: rgba(23, 18, 33, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   padding: 16px;
   backdrop-filter: blur(12px);
+  box-sizing: border-box;
 }
 
 .library-main {
