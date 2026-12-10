@@ -49,6 +49,12 @@ function LibraryFilters({
         />
       </div>
 
+      {/* Genre */}
+
+      <div className="filter-card">
+        <GenreFilter genre={genre} setGenre={setGenre} />
+      </div>
+
       {/* Sort */}
 
       <div className="filter-card">
@@ -59,12 +65,6 @@ function LibraryFilters({
           onChange={setSort}
           options={['Sort By', 'Title A-Z', 'Priority', 'Status']}
         />
-      </div>
-
-      {/* Genre */}
-
-      <div className="filter-card">
-        <GenreFilter genre={genre} setGenre={setGenre} />
       </div>
 
       {/* Favorites */}
