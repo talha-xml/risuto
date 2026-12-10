@@ -61,7 +61,7 @@
 .library-sidebar .genre-menu {
   position: absolute;
   top: 105%;
-  left: -12px;
+  left: -18px;
   width: max-content;
   min-width: 280px;
   max-width: calc(100vw - 40px);
