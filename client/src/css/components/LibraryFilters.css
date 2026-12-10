@@ -120,11 +120,10 @@
   transform: translateX(18px);
 }
 
-/* Favorites spans both columns */
-.library-sidebar .filter-card:last-child {
-  grid-column: 1 / -1;
+/* Keep Favorites and Mature side by side */
+.library-sidebar .filter-card:nth-last-child(-n + 2) {
+  grid-column: auto;
 }
-
 /* Mobile */
 @media (max-width: 600px) {
   .library-filters {
@@ -154,7 +153,7 @@
     grid-template-columns: 1fr;
   }
 
-  .library-sidebar .filter-card:last-child {
+  .library-sidebar .filter-card:nth-last-child(-n + 2) {
     grid-column: auto;
   }
 }
