@@ -25,7 +25,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 14px 18px;
-  background: #171221;
+  background: rgba(23, 18, 33, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   margin-bottom: 10px;
@@ -36,7 +36,7 @@
 
 .anime-row:hover {
   border-color: #a78bfa;
-  background: #1e172c;
+  background: rgba(30, 23, 44, 0.55);
   box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
 }
 

@@ -63,7 +63,7 @@ function Library() {
 
   const stars = useMemo(
     () =>
-      Array.from({ length: 12 }, () => ({
+      Array.from({ length: 32 }, () => ({
         top: `${Math.random() * 100}%`,
         left: `${Math.random() * 100}%`,
         delay: `${Math.random() * 20}s`,
