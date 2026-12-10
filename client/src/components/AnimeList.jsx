@@ -5,6 +5,13 @@ import AnimeModal from './AnimeModal';
 
 import '../css/components/AnimeList.css';
 
+const ALPHABET_FILTERS = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+
+const getTitleGroup = (title) => {
+  const firstChar = title?.trim()?.[0]?.toUpperCase() || '';
+  return /^[A-Z]$/.test(firstChar) ? firstChar : '#';
+};
+
 function AnimeList({
   anime,
   search,
@@ -13,9 +20,8 @@ function AnimeList({
   genre,
   sort,
   favoritesOnly,
-  currentPage,
-  setCurrentPage,
-  animePerPage,
+  selectedLetter,
+  setSelectedLetter,
   refreshAnime
 }) {
   const [selectedAnime, setSelectedAnime] = useState(null);
@@ -72,16 +78,14 @@ function AnimeList({
       sortedAnime.sort((a, b) => a.title.localeCompare(b.title));
   }
 
-  // Pagination
-  const totalPages = Math.max(1, Math.ceil(sortedAnime.length / animePerPage));
-
-  const startIndex = (currentPage - 1) * animePerPage;
-
-  const paginatedAnime = sortedAnime.slice(startIndex, startIndex + animePerPage);
+  // Letter filter
+  const letterFilteredAnime = selectedLetter
+    ? sortedAnime.filter((item) => getTitleGroup(item.title) === selectedLetter)
+    : sortedAnime;
 
   // Grouping
-  const groupedAnime = paginatedAnime.reduce((groups, item) => {
-    const letter = item.title[0].toUpperCase();
+  const groupedAnime = letterFilteredAnime.reduce((groups, item) => {
+    const letter = getTitleGroup(item.title);
 
     if (!groups[letter]) {
       groups[letter] = [];
@@ -94,36 +98,40 @@ function AnimeList({
 
   return (
     <section className="anime-list">
-      {Object.keys(groupedAnime).map((letter) => (
-        <div key={letter} className="letter-group">
-          <h2 className="letter-heading">{letter}</h2>
-
-          {groupedAnime[letter].map((anime) => (
-            <AnimeRow key={anime._id} anime={anime} onClick={setSelectedAnime} />
-          ))}
-        </div>
-      ))}
-
-      {/* Pagination Controls */}
-      <div className="pagination">
+      {/* Alphabet Filter Bar */}
+      <div className="alphabet-filter" role="tablist" aria-label="Filter anime by starting character">
         <button
-          onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-          disabled={currentPage === 1}
+          type="button"
+          className={`alphabet-btn ${selectedLetter === '' ? 'active' : ''}`}
+          onClick={() => setSelectedLetter('')}
         >
-          ← Previous
+          All
         </button>
-
-        <span>
-          Page {currentPage} of {totalPages}
-        </span>
-
-        <button
-          onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
-          disabled={currentPage === totalPages}
-        >
-          Next →
-        </button>
+        {ALPHABET_FILTERS.map((letter) => (
+          <button
+            key={letter}
+            type="button"
+            className={`alphabet-btn ${selectedLetter === letter ? 'active' : ''}`}
+            onClick={() => setSelectedLetter(selectedLetter === letter ? '' : letter)}
+          >
+            {letter}
+          </button>
+        ))}
       </div>
+
+      {Object.keys(groupedAnime).length === 0 ? (
+        <p className="empty-letter-state">No anime found.</p>
+      ) : (
+        Object.keys(groupedAnime).map((letter) => (
+          <div key={letter} className="letter-group">
+            <h2 className="letter-heading">{letter}</h2>
+
+            {groupedAnime[letter].map((anime) => (
+              <AnimeRow key={anime._id} anime={anime} onClick={setSelectedAnime} />
+            ))}
+          </div>
+        ))
+      )}
 
       {/* Modal */}
       {selectedAnime && (

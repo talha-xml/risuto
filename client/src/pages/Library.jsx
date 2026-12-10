@@ -18,14 +18,7 @@ function Library() {
   const [priority, setPriority] = useState('');
   const [genre, setGenre] = useState([]);
   const [sort, setSort] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const ANIME_PER_PAGE = 30;
-
-  // Reset page whenever filters change
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, status, priority, genre, sort, favoritesOnly]);
+  const [selectedLetter, setSelectedLetter] = useState('');
 
   // Fetch user's anime
   const resetFilters = () => {
@@ -35,6 +28,7 @@ function Library() {
     setGenre([]);
     setSort('');
     setFavoritesOnly(false);
+    setSelectedLetter('');
   };
 
   const fetchAnime = async () => {
@@ -141,9 +135,8 @@ function Library() {
                 genre={genre}
                 sort={sort}
                 favoritesOnly={favoritesOnly}
-                currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
-                animePerPage={ANIME_PER_PAGE}
+                selectedLetter={selectedLetter}
+                setSelectedLetter={setSelectedLetter}
                 refreshAnime={fetchAnime}
               />
             </div>
