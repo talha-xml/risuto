@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
 @import './Variables.css';
 @import './components/Navbar.css';
 @import './components/Hero.css';
@@ -21,7 +21,7 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Comic Neue', 'Poppins', sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
@@ -41,7 +41,7 @@ body {
 }
 
 h1 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Comic Neue', 'Outfit', sans-serif;
   font-size: 4rem;
   margin-bottom: 1rem;
 }
@@ -54,6 +54,13 @@ p {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
 }
 
 @media (max-width: 768px) {

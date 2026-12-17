@@ -70,6 +70,7 @@
   border-radius: 14px;
   padding: 15px 18px;
   color: white;
+  font-family: inherit;
   font-size: 1rem;
 }
 
@@ -82,6 +83,7 @@
   border-radius: 14px;
   padding: 18px;
   color: white;
+  font-family: inherit;
   font-size: 1rem;
   resize: vertical;
 }
@@ -194,6 +196,7 @@
   border-radius: 16px;
   background: #7c3aed;
   color: white;
+  font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -235,6 +238,7 @@
   border-radius: 16px;
   background: #991b1b;
   color: white;
+  font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
