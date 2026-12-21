@@ -46,7 +46,10 @@ function AnimeList({
     const matchesStatus = status === '' || status === 'All Status' || item.status === status;
 
     const matchesPriority =
-      priority === '' || priority === 'All Priority' || item.priority === priority;
+      priority === '' ||
+      priority === 'All' ||
+      priority === 'All Priority' ||
+      item.priority === priority;
 
     const selectedGenres = Array.isArray(genre) ? genre : genre ? [genre] : [];
     const matchesGenre =
