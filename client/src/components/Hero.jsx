@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 // import heroBg from '../assets/images/hero.jpg';
-import heroVideo from '../assets/videos/Sakura_pathway_firefox_test.mp4';
+import heroVideo from '../assets/videos/Sakura_garden_twilight_firefox_test.mp4';
 
 function Hero() {
   return (
