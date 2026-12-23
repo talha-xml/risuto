@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import API_URL from '../config/api';
-import loginBg from '../assets/images/login.jpg';
+import loginVideo from '../assets/videos/Maid_bowing_in_mansion_entrance_cce26bae.mp4';
 import '../css/pages/Auth.css';
 
 function Login() {
@@ -63,12 +63,17 @@ function Login() {
   };
 
   return (
-    <section
-      className="auth-page login-page"
-      style={{
-        '--auth-bg-image': `url(${loginBg})`
-      }}
-    >
+    <section className="auth-page login-page">
+      <video
+        className="auth-bg-video"
+        src={loginVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
+      <div className="auth-video-overlay" aria-hidden="true" />
       <div className="auth-left">
         <div className="auth-heading">
           <h1>Welcome Back</h1>
