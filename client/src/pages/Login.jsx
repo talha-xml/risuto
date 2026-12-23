@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import API_URL from '../config/api';
-import loginVideo from '../assets/videos/Maid_bowing_in_mansion_entrance_cce26bae.mp4';
+// import loginVideo from '../assets/videos/Maid_bowing_in_mansion_entrance_cce26bae.mp4';
+import loginVideo from '../assets/videos/Maid_bowing_firefox_test.mp4';
 import '../css/pages/Auth.css';
 
 function Login() {
