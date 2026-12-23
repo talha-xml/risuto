@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import API_URL from '../config/api';
@@ -13,6 +13,16 @@ function Login() {
   const [messageType, setMessageType] = useState('');
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.loop = true;
+    video.play().catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (searchParams.get('verified') === 'true') {
@@ -65,12 +75,18 @@ function Login() {
   return (
     <section className="auth-page login-page">
       <video
+        ref={videoRef}
         className="auth-bg-video"
         src={loginVideo}
         autoPlay
         loop
         muted
         playsInline
+        preload="auto"
+        onEnded={(e) => {
+          e.currentTarget.currentTime = 0;
+          e.currentTarget.play().catch(() => {});
+        }}
         aria-hidden="true"
       />
       <div className="auth-video-overlay" aria-hidden="true" />
