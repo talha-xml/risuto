@@ -15,13 +15,27 @@ function Login() {
   const navigate = useNavigate();
   const videoRef = useRef(null);
 
+  // Background video playback (Firefox-friendly)
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     video.muted = true;
+    video.defaultMuted = true;
     video.loop = true;
-    video.play().catch(() => {});
+
+    const playVideo = () => {
+      video.play().catch((error) => {
+        console.warn('Background video playback failed:', error);
+      });
+    };
+
+    video.addEventListener('canplay', playVideo);
+    playVideo();
+
+    return () => {
+      video.removeEventListener('canplay', playVideo);
+    };
   }, []);
 
   useEffect(() => {
@@ -43,7 +57,6 @@ function Login() {
         headers: {
           'Content-Type': 'application/json'
         },
-
         body: JSON.stringify({
           email,
           password
@@ -77,19 +90,18 @@ function Login() {
       <video
         ref={videoRef}
         className="auth-bg-video"
-        src={loginVideo}
         autoPlay
         loop
         muted
         playsInline
         preload="auto"
-        onEnded={(e) => {
-          e.currentTarget.currentTime = 0;
-          e.currentTarget.play().catch(() => {});
-        }}
         aria-hidden="true"
-      />
+      >
+        <source src={loginVideo} type="video/mp4" />
+      </video>
+
       <div className="auth-video-overlay" aria-hidden="true" />
+
       <div className="auth-left">
         <div className="auth-heading">
           <h1>Welcome Back</h1>
@@ -99,11 +111,13 @@ function Login() {
 
       <div className="auth-right">
         <h2>Login</h2>
+
         <form onSubmit={handleLogin}>
           <div className="input-group">
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
             <label>Email Address</label>
           </div>
+
           <div className="input-group">
             <input
               type={showPassword ? 'text' : 'password'}
