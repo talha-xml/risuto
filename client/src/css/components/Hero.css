@@ -7,9 +7,34 @@
   text-align: center;
   padding: 0 2rem;
   overflow: hidden;
-  background-size: cover;
+  background-color: #050a19;
+  /* background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
+  background-repeat: no-repeat; */
+}
+
+.hero-bg-video,
+.hero-video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-bg-video {
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+}
+
+.hero-video-overlay {
+  background: linear-gradient(
+    rgba(5, 10, 25, 0.25),
+    rgba(5, 10, 25, 0.35)
+  );
+  z-index: 1;
 }
 
 .hero-content {
@@ -75,7 +100,7 @@
   box-shadow: 0 0 25px rgba(139, 92, 246, 0.45);
 }
 
-.petals {
+/* .petals {
   position: absolute;
   top: 0;
   left: 0;
@@ -288,7 +313,7 @@
   100% {
     transform: translate3d(-20px, 115vh, 0) rotate(600deg);
   }
-}
+} */
 
 @keyframes fadeUp {
   from {
@@ -341,9 +366,9 @@
     font-size: 0.95rem;
   }
 
-  .petals span {
+  /* .petals span {
     transform: scale(0.8);
-  }
+  } */
 }
 
 @media (max-width: 380px) {
@@ -365,7 +390,7 @@
     max-width: 240px;
   }
 
-  .petals span {
+  /* .petals span {
     transform: scale(0.7);
-  }
+  } */
 }
