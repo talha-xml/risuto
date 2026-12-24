@@ -33,6 +33,34 @@
   min-width: 0;
 }
 
+.library-results-count {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.results-label {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.results-number {
+  min-width: 30px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  color: #ddd6fe;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .shooting-stars {
   position: fixed;
   inset: 0;

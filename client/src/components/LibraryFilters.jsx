@@ -39,7 +39,7 @@ function LibraryFilters({
         />
       </div>
 
-      {/* Priority (Enable whenever you want) */}
+      {/* Priority */}
 
       <div className="filter-card">
         <CustomDropdown

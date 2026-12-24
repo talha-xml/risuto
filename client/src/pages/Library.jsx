@@ -9,6 +9,11 @@ import API_URL from '../config/api';
 
 import '../css/pages/Library.css';
 
+const getTitleGroup = (title) => {
+  const firstChar = title?.trim()?.[0]?.toUpperCase() || '';
+  return /^[A-Z]$/.test(firstChar) ? firstChar : '#';
+};
+
 function Library() {
   const [anime, setAnime] = useState([]);
 
@@ -55,6 +60,36 @@ function Library() {
   useEffect(() => {
     fetchAnime();
   }, []);
+  const resultsCount = useMemo(() => {
+    const query = search.toLowerCase();
+    const selectedGenres = Array.isArray(genre) ? genre : genre ? [genre] : [];
+
+    return anime.filter((item) => {
+      if (favoritesOnly && !item.favorite) return false;
+      if (matureOnly && !item.mature) return false;
+
+      const matchesSearch =
+        item.title.toLowerCase().includes(query) ||
+        item.genres.some((g) => g.toLowerCase().includes(query));
+
+      const matchesStatus = status === '' || status === 'All Status' || item.status === status;
+
+      const matchesPriority =
+        priority === '' ||
+        priority === 'All' ||
+        priority === 'All Priority' ||
+        item.priority === priority;
+
+      const matchesGenre =
+        selectedGenres.length === 0 || selectedGenres.every((g) => item.genres.includes(g));
+
+      const matchesLetter =
+        selectedLetter === '' || getTitleGroup(item.title) === selectedLetter;
+
+      return matchesSearch && matchesStatus && matchesPriority && matchesGenre && matchesLetter;
+    }).length;
+  }, [anime, search, status, priority, genre, favoritesOnly, matureOnly, selectedLetter]);
+
   // Shooting stars
 
   const stars = useMemo(
@@ -128,6 +163,11 @@ function Library() {
                 setMatureOnly={setMatureOnly}
                 setSearch={setSearch}
               />
+
+              <div className="library-results-count">
+                <span className="results-label">Anime Found:</span>
+                <span className="results-number">{resultsCount}</span>
+              </div>
             </aside>
 
             <div className="library-main">
